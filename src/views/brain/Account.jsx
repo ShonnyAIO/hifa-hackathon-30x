@@ -240,7 +240,7 @@ export function AccountPanel({ account, compact = false }) {
           <div className="rise relative w-full max-w-md rounded-2xl border border-zinc-800 bg-panel p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 id="auth-title" className="text-lg font-semibold">{mode === 'signin' ? 'Inicia sesión en Hifa' : 'Crea tu cuenta en Hifa'}</h2>
+                <h2 id="auth-title" className="text-lg font-semibold">Tu cuenta de Hifa</h2>
                 <p className="mt-1 text-sm text-zinc-400">Guarda tu Segundo Cerebro en la nube para acceder desde cualquier dispositivo.</p>
               </div>
               <button onClick={() => setOpen(false)} aria-label="Cerrar" className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"><X className="size-4" /></button>
