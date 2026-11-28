@@ -66,7 +66,7 @@ export function AISettings({ up = false }) {
         <form onSubmit={save} className={`rise absolute z-40 w-80 ${up ? 'bottom-full left-0 mb-2' : 'right-0 mt-2'}`}>
           <div className="space-y-3 rounded-lg border border-zinc-800 bg-panel p-4 shadow-2xl">
           <Field label="URL de ShonnyProxy (vacío = servidor /api/llm)"><input className={inputCls} value={cfg.url} onChange={(e) => setLocal({ ...cfg, url: e.target.value })} placeholder="Vacío usa /api/llm en servidor" /></Field>
-          <Field label="Token de sesión (opcional)"><input type="password" autoComplete="off" className={inputCls} value={cfg.token} onChange={(e) => setLocal({ ...cfg, token: e.target.value })} placeholder="Bearer token" /></Field>
+          <Field label="Código de acceso (si no iniciaste sesión)"><input type="password" autoComplete="off" className={inputCls} value={cfg.token} onChange={(e) => setLocal({ ...cfg, token: e.target.value })} placeholder="Bearer token" /></Field>
           {st.providers.length > 0 && <p className="text-xs text-zinc-400">Activos: {st.providers.join(', ')}</p>}
           <p className="text-xs text-zinc-400">Por defecto las consultas salen desde el servidor (/api/llm) sin exponer credenciales en el navegador.</p>
           <div className="flex gap-2">
