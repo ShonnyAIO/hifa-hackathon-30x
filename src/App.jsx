@@ -152,8 +152,8 @@ export default function App() {
   const mine = MINE.find((m) => m.id === route)
   const isDemo = route.startsWith('demo/')
   const demoViews = {
-    'demo/onboarding': <Onboarding model={model} />, 'demo/mapa': <TalentMap model={model} />,
-    'demo/agente': <Agent model={model} />, 'demo/gobernanza': <Governance />,
+    'demo/onboarding': <Onboarding />, 'demo/mapa': <TalentMap />,
+    'demo/agente': <Agent />, 'demo/gobernanza': <Governance />,
   }
 
   let view
@@ -161,7 +161,7 @@ export default function App() {
   else if (isDemo && demoViews[route]) view = <><DemoBar model={model} setModel={setModel} startTour={() => setTour(0)} />{demoViews[route]}</>
   // Sin Supabase (modo local) se crea el Clon sin cuenta; con Supabase, primero cuenta o demo.
   else if (!b.brain.profile && account.configured !== false && !account.session) view = <div id="tour-mybrain"><Welcome account={account} go={go} onExample={b.setBrain} /></div>
-  else if (!b.brain.profile) view = <div id="tour-mybrain"><Setup onDone={b.setBrain} onImport={b.importFile} /></div>
+  else if (!b.brain.profile) view = <div id="tour-mybrain"><Setup onDone={b.setBrain} onImport={b.importFile} cloud={Boolean(account.session)} /></div>
   else {
     const page = mine || MINE[0]
     view = (

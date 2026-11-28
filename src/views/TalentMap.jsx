@@ -15,7 +15,7 @@ const FILTERS = [
 const sy = (i) => 70 + i * 107
 const cy = (i) => 60 + i * 112
 
-function ClonePanel({ person, model, onClose }) {
+function ClonePanel({ person, onClose }) {
   const [q, setQ] = useState('')
   const [state, setState] = useState('idle') // idle | thinking | done
   const ask = (e) => {
@@ -65,7 +65,7 @@ function ClonePanel({ person, model, onClose }) {
             <button type="button" key={s} onClick={() => setQ(s)} className="rounded-md border border-zinc-800 px-2 py-1 text-xs text-zinc-400 hover:text-zinc-200">{s}</button>
           ))}
         </div>
-        {state === 'thinking' && <Thinking text={`Consultando grafo de memoria con ${model.name}...`} />}
+        {state === 'thinking' && <Thinking text="Consultando el grafo de memoria con el modelo LLM…" />}
         {state === 'done' && (
           <div className="rise rounded-lg bg-zinc-900 p-3 text-sm">
             <p className="text-zinc-200">{person.sample}</p>
@@ -81,7 +81,7 @@ function ClonePanel({ person, model, onClose }) {
   )
 }
 
-export default function TalentMap({ model }) {
+export default function TalentMap() {
   const [filter, setFilter] = useState('all')
   const [sel, setSel] = useState(null)
   const [hovered, setHovered] = useState(null)
@@ -166,7 +166,7 @@ export default function TalentMap({ model }) {
           )}
         </Card>
 
-        {person ? <ClonePanel key={person.id} person={person} model={model} onClose={() => setSel(null)} /> : (
+        {person ? <ClonePanel key={person.id} person={person} onClose={() => setSel(null)} /> : (
           <p className="flex items-center gap-2 text-sm text-zinc-400"><Brain className="size-4" />Selecciona un Clon del mapa para ver qué sabe y consultarlo.</p>
         )}
       </div>

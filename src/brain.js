@@ -134,6 +134,26 @@ export function mergeNeeds(current, incoming) {
   return [...current, ...incoming.filter((n) => !seen.has(key(n)) && seen.add(key(n)))]
 }
 
+// Quita correos, enlaces y teléfonos antes de mandar un CV o una nota a la IA: el Clon no los necesita.
+export const stripContact = (t) => String(t || '')
+  .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[correo]')
+  .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[enlace]')
+  .replace(/\+?\d[\d\s().-]{7,}\d/g, (s) => (s.replace(/\D/g, '').length >= 10 ? '[teléfono]' : s)) // 10+ dígitos: no confunde rangos de años
+
+// La IA devuelve un borrador del cerebro en JSON; pasa por validateBrain como cualquier importación.
+export function parseDraft(text, source) {
+  const m = String(text || '').match(/\{[\s\S]*\}/)
+  if (!m) return null
+  let raw
+  try { raw = JSON.parse(m[0]) } catch { return null }
+  if (!raw || typeof raw !== 'object') return null
+  const b = validateBrain({ ...raw, profile: raw.profile?.name ? raw.profile : null })
+  return { profile: b.profile, skills: b.skills.slice(0, 15), memories: b.memories.slice(0, 30).map((x) => ({ ...x, source })) }
+}
+
+// Preguntas de la entrevista cuyo tipo de memoria todavía no aparece en el cerebro.
+export const missingQuestions = (memories) => INTERVIEW.filter((q) => !memories.some((m) => m.type === q.type))
+
 // "max": alerta si el valor supera el umbral (p. ej. incidentes). "min": alerta si cae por debajo (p. ej. NPS).
 export function indicatorStatus(ind) {
   const last = ind.history.at(-1)

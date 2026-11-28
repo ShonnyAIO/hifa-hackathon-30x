@@ -1,6 +1,6 @@
 // Autoverificación: node src/brain.test.js
 import assert from 'node:assert/strict'
-import { search, cosineSimilarity, validateBrain, indicatorStatus, toneWarnings, draftMessage, practicePlan, EMPTY, parseNeeds, mergeNeeds } from './brain.js'
+import { search, cosineSimilarity, validateBrain, indicatorStatus, toneWarnings, draftMessage, practicePlan, EMPTY, parseNeeds, mergeNeeds, stripContact, parseDraft, missingQuestions } from './brain.js'
 
 const mems = [
   { id: '1', text: 'El webhook de inventario usa idempotency key en Redis', tags: [], embedding: [1, 0, 0] },
@@ -56,4 +56,17 @@ assert.equal(parsed[0].priority, 'alta')
 assert.deepEqual(parseNeeds('sin json'), [])
 assert.deepEqual(parseNeeds('[roto'), [])
 assert.equal(mergeNeeds(bn.needs, parseNeeds('[{"text":"validar  CIFRAS"},{"text":"Nueva"},{"text":"nueva"}]')).length, 2)
+assert.equal(stripContact('Escríbeme a ana.p@mail.com o al +58 (412) 555-1234. Lideré 3 equipos.'), 'Escríbeme a [correo] o al [teléfono]. Lideré 3 equipos.')
+assert.equal(stripContact('Canguro C.A. 2019 - 2023'), 'Canguro C.A. 2019 - 2023')
+assert.equal(stripContact('Perfil: https://www.linkedin.com/in/ana y www.ana.dev'), 'Perfil: [enlace] y [enlace]')
+assert.equal(stripContact('Tel: 0414-555-1234'), 'Tel: [teléfono]')
+const draft = parseDraft('Aquí está:\n{"profile":{"name":"Ana","role":"Analista","style":"raro"},"skills":[{"name":"SQL","kind":"dura","level":3}],"memories":[{"type":"experiencia","text":"Reduje el cierre a 2 días"},{"type":"x","text":"Sé Odoo"}]}', 'CV')
+assert.equal(draft.profile.name, 'Ana')
+assert.equal(draft.profile.style, 'directo')
+assert.equal(draft.skills[0].level, 3)
+assert.deepEqual(draft.memories.map((x) => [x.type, x.source]), [['experiencia', 'CV'], ['conocimiento', 'CV']])
+assert.equal(parseDraft('{"memories":[{"text":"x"}]}', 'Voz').profile, null)
+assert.equal(parseDraft('sin json', 'CV'), null)
+assert.equal(parseDraft('{roto', 'CV'), null)
+assert.deepEqual(missingQuestions(draft.memories).map((q) => q.type), ['anecdota', 'anecdota', 'arrepentimiento', 'arrepentimiento', 'criterio'])
 console.log('brain.js OK')

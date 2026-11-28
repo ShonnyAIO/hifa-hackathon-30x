@@ -69,8 +69,6 @@ Mateo`,
   },
 ]
 
-const MODEL_STATS = { claude: '1.8 s · 2.1k tokens', gemini: '1.5 s · 2.4k tokens', proxy: '2–5 s · ruta automática' }
-
 function Delegation({ approved, onApprove }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
@@ -123,7 +121,7 @@ function Dashboard() {
   )
 }
 
-export default function Agent({ model }) {
+export default function Agent() {
   const [caseId, setCaseId] = useState('shield')
   const [approved, setApproved] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -158,9 +156,6 @@ export default function Agent({ model }) {
 
         <Card className="p-6">
           <div className="flex flex-wrap items-center gap-2 border-b border-zinc-800 pb-4 text-sm">
-            <span className="size-2 rounded-full" style={{ background: model.color }} />
-            <span className="font-medium">{model.name}</span>
-            {run.done && <span className="text-zinc-400">{MODEL_STATS[model.id]}</span>}
             <Badge tone="neural" className="ml-auto"><Cpu className="size-3" />Memoria del Segundo Cerebro</Badge>
           </div>
 
@@ -188,7 +183,7 @@ export default function Agent({ model }) {
             })}
           </ol>
           {run.step < 0 && <Button className="mt-6 min-h-11 px-5 text-base" onClick={run.start}><Play className="size-5" />Ejecutar caso</Button>}
-          {run.step >= 0 && !run.done && <div className="mt-3"><Thinking text={`Consultando grafo de memoria en Mycelium con ${model.name}...`} /></div>}
+          {run.step >= 0 && !run.done && <div className="mt-3"><Thinking text="Consultando el grafo de memoria con el modelo LLM…" /></div>}
 
           {run.done && (
             <div className="mt-5 space-y-4">

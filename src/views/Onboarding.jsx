@@ -32,7 +32,7 @@ function Toggle({ on, locked, onChange, label, hint }) {
   )
 }
 
-export default function Onboarding({ model }) {
+export default function Onboarding() {
   const [step, setStep] = useState(0)
   const [style, setStyle] = useState('directo')
   const [auto, setAuto] = useState({ dudas: true, delegar: true })
@@ -51,7 +51,6 @@ export default function Onboarding({ model }) {
           <p className="mt-2 text-zinc-400">Mateo · Tech Lead de Ingeniería · Primer día en la empresa</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="neural"><Sparkles className="size-3" /> Procesando con {model.name}</Badge>
           {step === 0 && <Button onClick={() => setStep(1)}>Continuar a fuentes <ArrowRight className="size-4" /></Button>}
         </div>
       </div>
@@ -201,7 +200,7 @@ export default function Onboarding({ model }) {
 
           <Card className="p-5">
             <p className="flex items-center gap-2 text-sm font-medium"><Sparkles className="size-4 text-emerald-400" />Briefing del Día 1</p>
-            <p className="mt-1 text-xs text-zinc-400">Generado por {model.name} a partir de {connected.length} fuentes</p>
+            <p className="mt-1 text-xs text-zinc-400">Generado a partir de {connected.length} fuentes</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {[['3', 'servicios críticos detectados', 'mint'], ['2', 'cuellos de botella en el Sprint 14', 'amber'], ['4', 'interrupciones ya resueltas por tu Clon', 'neural']].map(([n, t, tone]) => (
                 <div key={t} className="rounded-lg border border-zinc-800 p-3">
