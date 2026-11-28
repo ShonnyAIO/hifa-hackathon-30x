@@ -13,7 +13,7 @@ Guía cronometrada para presentar **Hifa** usando el **Tour para jueces** (Demo 
 ## Estructura cronometrada (3:00 min)
 
 ### 0:00 – 0:25 · El problema (sin pantalla compleja)
-> «En las empresas el conocimiento crítico no vive en documentos: vive en la cabeza de las personas. Cuando alguien sale, cambia de rol o se satura de interrupciones, el equipo se frena. **Hifa** es nuestro prototipo de Clones Cognitivos sobre un Segundo Cerebro —no oficial, creado por ShonnyOS para el reto de Mycelium en el Hackathon 30X— para que cada persona trabaje en conjunto con su propio clon.»
+> «En las empresas el conocimiento crítico no vive en documentos: vive en la cabeza de las personas. Cuando alguien sale, cambia de rol o se satura de interrupciones, el equipo se frena. **Hifa** es nuestro prototipo de Clones Cognitivos sobre un Segundo Cerebro —no oficial, creado por el equipo ShonnyOS para el reto de Mycelium en el Hackathon 30X— para que cada persona trabaje en conjunto con su propio clon.»
 
 ### 0:25 – 1:25 · Demo del reto con el Tour para jueces (pasos 1 a 4)
 Pulsar **Tour para jueces** en la barra lateral:

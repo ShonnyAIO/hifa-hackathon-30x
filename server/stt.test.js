@@ -48,6 +48,14 @@ test('stt: rechaza sin auth, formato desconocido, audio vacío y falta de clave'
   assert.equal(r.statusCode, 405)
 })
 
+test('stt: una nota sin voz explica cómo revisar el micrófono', async () => {
+  const sol = { transcriptions: { create: async () => { throw new APIError('sin voz', 422, 'no_speech', null, 'req_1') } } }
+  const r = res()
+  await createSttHandler({ getSol: () => sol, log })(req(audio, { 'content-type': 'audio/webm' }), r)
+  assert.equal(r.statusCode, 422)
+  assert.match(JSON.parse(r.body).error.message, /micrófono/)
+})
+
 test('stt: mapea el error de saldo de Sol sin filtrar detalles', async () => {
   const sol = { transcriptions: { create: async () => { throw new APIError('saldo', 402, 'insufficient_balance', null, 'req_9') } } }
   const r = res()

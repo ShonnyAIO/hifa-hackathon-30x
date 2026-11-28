@@ -1,6 +1,6 @@
 # Cómo continuar Hifa con Claude Code
 
-Guía de traspaso para el equipo. Hifa es el prototipo de **ShonnyOS (Jonathan Torres)** para el **Hackathon 30X**, reto de Mycelium «Comienza con tu Segundo Cerebro».
+Guía de traspaso para el equipo. Hifa es el prototipo del **equipo ShonnyOS** para el **Hackathon 30X**, reto de Mycelium «Comienza con tu Segundo Cerebro».
 
 ## Antes de empezar
 
@@ -29,7 +29,7 @@ Copia esto, elige una tarea del backlog y reemplaza la última línea:
 
 ```text
 Continúas el desarrollo de Hifa, un prototipo para el Hackathon 30X (reto de Mycelium
-«Comienza con tu Segundo Cerebro»), desarrollado por ShonnyOS (Jonathan Torres).
+«Comienza con tu Segundo Cerebro»), desarrollado por el equipo ShonnyOS.
 Lee primero CLAUDE.md: tiene las reglas, el mapa del código, las integraciones y las
 trampas conocidas.
 

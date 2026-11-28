@@ -48,6 +48,18 @@ export function validateMessages(body) {
   return { messages, model, chars }
 }
 
+// Motor de IA intercambiable: ShonnyProxy, el modelo contratado por la empresa (cualquier API compatible con
+// OpenAI) o uno local (Ollama, vLLM). LLM_* tiene prioridad; SHONNY_PROXY_* queda por compatibilidad.
+export function llmConfig(env) {
+  const ms = Number(env.LLM_TIMEOUT_MS)
+  return {
+    url: env.LLM_API_URL || env.SHONNY_PROXY_URL || 'http://localhost:3000',
+    token: env.LLM_API_KEY || env.SHONNY_PROXY_TOKEN || '',
+    model: env.LLM_MODEL || '',
+    timeoutMs: Number.isFinite(ms) && ms >= 5_000 ? Math.min(ms, 600_000) : 60_000,
+  }
+}
+
 export function createLlmHandler({
   getConfig,
   auth = async () => ({ ok: true, userId: 'local' }),
@@ -58,9 +70,14 @@ export function createLlmHandler({
     const cfg = getConfig()
     const baseUrl = (cfg?.url || 'http://localhost:3000').replace(/\/+$/, '')
 
+    const headers = { 'Content-Type': 'application/json' }
+    if (cfg?.token) headers.Authorization = `Bearer ${cfg.token}`
+
     if (req.method === 'GET') {
       try {
-        const r = await fetchImpl(`${baseUrl}/health`, { signal: AbortSignal.timeout(6000) })
+        // /health es de ShonnyProxy; Ollama, vLLM y las APIs compatibles con OpenAI exponen /v1/models.
+        let r = await fetchImpl(`${baseUrl}/health`, { signal: AbortSignal.timeout(6000) })
+        if (!r.ok) r = await fetchImpl(`${baseUrl}/v1/models`, { headers, signal: AbortSignal.timeout(6000) })
         if (!r.ok) return sendJson(res, 502, { error: { code: 'upstream_error', message: `El motor de IA respondió ${r.status}.` } })
         // Solo el estado: qué proveedores y modelos hay detrás es información interna.
         return sendJson(res, 200, { status: 'ok', serverSide: true })
@@ -94,19 +111,17 @@ export function createLlmHandler({
       return sendJson(res, 429, { error: { code: 'rate_limited', message: 'Demasiadas consultas de IA; espera un momento.' } }, { 'Retry-After': String(limit.retryAfter) })
     }
 
-    const headers = { 'Content-Type': 'application/json' }
-    if (cfg?.token) headers.Authorization = `Bearer ${cfg.token}`
-
     let r
     try {
       r = await fetchImpl(`${baseUrl}/v1/chat/completions`, {
         method: 'POST',
         headers,
-        signal: AbortSignal.timeout(60_000),
-        body: JSON.stringify({ model, messages }),
+        signal: AbortSignal.timeout(cfg?.timeoutMs || 60_000),
+        // El modelo lo fija el servidor (LLM_MODEL); el navegador no elige a qué modelo va la información.
+        body: JSON.stringify({ model: cfg?.model || model, messages }),
       })
     } catch (e) {
-      const msg = e.name === 'TimeoutError' ? 'El motor de IA tardó más de 60 s.' : 'Sin conexión con el motor de IA.'
+      const msg = e.name === 'TimeoutError' ? `El motor de IA tardó más de ${Math.round((cfg?.timeoutMs || 60_000) / 1000)} s.` : 'Sin conexión con el motor de IA.'
       return sendJson(res, e.name === 'TimeoutError' ? 504 : 502, { error: { code: 'upstream_timeout', message: msg } })
     }
 

@@ -205,6 +205,7 @@ export function SpeakButton({ text, label = 'Escuchar', compact = false, disable
 // Nota de voz → texto con Sol (POST /api/stt). Un toque empieza a grabar y otro envía; se corta sola a los 3 minutos.
 // El audio no se guarda: solo viaja al servidor para transcribirse.
 const MAX_NOTE_MS = 180_000
+const SILENT_PEAK = 0.02 // por debajo de este nivel la nota no trae voz: no se envía a Sol (se cobra igual)
 
 export async function transcribe(blob) {
   const type = (blob.type || 'audio/webm').split(';')[0]
@@ -221,6 +222,8 @@ export async function transcribe(blob) {
 export function MicButton({ onText, label = 'Responder con nota de voz', disabled = false, big = false }) {
   const [st, setSt] = useState('idle') // idle | recording | sending | error
   const [err, setErr] = useState('')
+  const [level, setLevel] = useState(0) // 0–1, volumen del micrófono mientras se graba
+  const [quiet, setQuiet] = useState(false) // lleva 3 s grabando sin oír voz
   const rec = useRef(null)
   useEffect(() => () => rec.current?.cancel(), [])
 
@@ -236,11 +239,30 @@ export function MicButton({ onText, label = 'Responder con nota de voz', disable
     const parts = []
     let cancelled = false
     const timer = setTimeout(() => mr.state === 'recording' && mr.stop(), MAX_NOTE_MS)
+    // Medidor de nivel: muestra si el micrófono capta voz y evita enviar notas en silencio.
+    const ac = new AudioContext()
+    const an = ac.createAnalyser()
+    an.fftSize = 512
+    ac.createMediaStreamSource(stream).connect(an)
+    const samples = new Float32Array(an.fftSize)
+    let peak = 0
+    const t0 = Date.now()
+    const meter = setInterval(() => {
+      an.getFloatTimeDomainData(samples)
+      const rms = Math.sqrt(samples.reduce((a, v) => a + v * v, 0) / samples.length)
+      peak = Math.max(peak, rms)
+      setLevel(Math.min(1, rms * 8))
+      setQuiet(Date.now() - t0 > 3000 && peak < SILENT_PEAK)
+    }, 100)
     mr.ondataavailable = (e) => e.data.size && parts.push(e.data)
     mr.onstop = async () => {
       clearTimeout(timer)
+      clearInterval(meter)
+      ac.close()
+      setLevel(0); setQuiet(false)
       stream.getTracks().forEach((t) => t.stop())
       if (cancelled) return
+      if (peak < SILENT_PEAK) { setSt('error'); return setErr('No se escuchó tu voz. Revisa en Chrome (ícono del candado) qué micrófono está activo y habla cerca de él.') }
       setSt('sending')
       try {
         const text = await transcribe(new Blob(parts, { type: mr.mimeType }))
@@ -262,8 +284,9 @@ export function MicButton({ onText, label = 'Responder con nota de voz', disable
         className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium transition disabled:opacity-40 ${big ? 'px-6 py-3 text-base' : 'px-4 py-2 text-sm'} ${st === 'recording' ? 'bg-rose-500 text-white hover:bg-rose-400' : 'bg-violet-600 text-white hover:bg-violet-500'}`}>
         {st === 'sending' ? <Loader2 className={`${size} animate-spin`} /> : st === 'recording' ? <Square className={size} /> : <Mic className={size} />}
         {text_}
-        {st === 'recording' && <span className="size-2 animate-pulse rounded-full bg-white" aria-hidden />}
+        {st === 'recording' && <span className="h-3 w-10 overflow-hidden rounded-full bg-white/30" aria-hidden><span className="block h-full rounded-full bg-white transition-[width] duration-100" style={{ width: `${Math.max(8, level * 100)}%` }} /></span>}
       </button>
+      {st === 'recording' && quiet && <span role="status" className="text-xs text-amber-200">No te escucho: revisa que el micrófono correcto esté activo.</span>}
       {st === 'error' && <span role="alert" className="text-xs text-amber-200">{err}</span>}
     </span>
   )

@@ -1,11 +1,11 @@
 # Hifa · Clones Cognitivos — contexto para Claude Code
 
-Prototipo para el **Hackathon 30X**, reto de Mycelium «Comienza con tu Segundo Cerebro». Desarrollado por **ShonnyOS (Jonathan Torres)**. Toda la interfaz está en español.
+Prototipo para el **Hackathon 30X**, reto de Mycelium «Comienza con tu Segundo Cerebro». Desarrollado por el **equipo ShonnyOS**. Toda la interfaz está en español.
 
 ## Reglas que no se rompen
 
 - **Hifa no es Mycelium.** Mycelium es una empresa real (mycelium-ai.co). Nunca uses su logo, sus nombres de producto (Amanita, honguitos, Pregúntale, Bandeja…) ni nada que sugiera que esto es suyo. El aviso de prototipo no oficial (`BRAND.disclaimer`) y la mención al Hackathon 30X deben seguir visibles en la barra lateral, el pie y la guía de marca.
-- **Crédito de autor:** `BRAND.author` = "Desarrollado por ShonnyOS (Jonathan Torres)". Se cambia solo en `src/brand.js`.
+- **Crédito de autor:** `BRAND.author` = "Desarrollado por el equipo ShonnyOS". Se cambia solo en `src/brand.js`.
 - **Claves solo en el servidor.** `SOL_API_KEY` vive en `.env.local` (ignorado por git) y la lee únicamente `vite.config.js` → `server/tts.js`. Nunca uses el prefijo `VITE_` ni la pongas en el navegador, en logs ni en el chat.
 - **No inventes datos de la persona.** Las memorias semilla (`src/seeds/*.json`) salen del CV, de los PDF de `../Laboratorio` y de lo que dijo el usuario. No metas teléfono, correo, cédula ni LinkedIn.
 - **Honestidad en la UI:** lo simulado se dice simulado. La "Demo del reto" usa datos de ejemplo (Mateo); "Mi Clon" usa datos reales.

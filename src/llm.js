@@ -40,11 +40,11 @@ export async function chat(messages, cfg = getCfg()) {
   let r
   try {
     r = await fetch(endpoint, {
-      method: 'POST', headers: headers(cfg), signal: AbortSignal.timeout(60000),
+      method: 'POST', headers: headers(cfg), signal: AbortSignal.timeout(180_000), // el servidor corta antes (LLM_TIMEOUT_MS)
       body: JSON.stringify(serverMode ? { messages } : { model: 'shonny-proxy-unified', messages }),
     })
   } catch (e) {
-    throw new Error(e.name === 'TimeoutError' ? 'El motor de IA tardó más de 60 s.' : 'Sin conexión con el motor de IA.')
+    throw new Error(e.name === 'TimeoutError' ? 'El motor de IA tardó demasiado en responder.' : 'Sin conexión con el motor de IA.')
   }
   if (r.status === 401) throw new Error('Inicia sesión en tu cuenta de Hifa (o escribe el código de acceso en "Motor IA") para usar la IA.')
   const d = await r.json().catch(() => ({}))

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
 import { authenticate } from './auth.js'
-import { createLlmHandler } from './llm.js'
+import { createLlmHandler, llmConfig } from './llm.js'
 import { createEmbedHandler } from './embed.js'
 import { createBrainStoreHandler } from './brain-store.js'
 import { createConnectorsHandler } from './connectors.js'
@@ -80,6 +80,31 @@ test('createLlmHandler: GET salud y POST chat con token en servidor', async () =
   assert.equal(r2.statusCode, 200)
   assert.equal(seenAuth, 'Bearer srv-secret')
   assert.deepEqual(JSON.parse(r2.body), { text: 'Respuesta [1]', serverSide: true }) // sin nombre del proveedor
+})
+
+test('llm: modelo fijado por el servidor y salud compatible con Ollama/vLLM', async () => {
+  assert.deepEqual(llmConfig({ LLM_API_URL: 'http://ollama:11434', LLM_MODEL: 'qwen2.5:7b', LLM_TIMEOUT_MS: '120000', SHONNY_PROXY_URL: 'x' }),
+    { url: 'http://ollama:11434', token: '', model: 'qwen2.5:7b', timeoutMs: 120000 })
+  assert.equal(llmConfig({ SHONNY_PROXY_URL: 'http://p', LLM_TIMEOUT_MS: 'nada' }).timeoutMs, 60000)
+
+  const seen = []
+  const fetchImpl = async (url, opts = {}) => {
+    seen.push(url)
+    if (url.endsWith('/health')) return new Response('not found', { status: 404 })
+    if (url.endsWith('/v1/models')) return new Response(JSON.stringify({ data: [{ id: 'qwen2.5:7b' }] }), { status: 200 })
+    return new Response(JSON.stringify({ model: JSON.parse(opts.body).model, choices: [{ message: { content: 'hola' } }] }), { status: 200 })
+  }
+  const handler = createLlmHandler({ getConfig: () => llmConfig({ LLM_API_URL: 'http://ollama:11434', LLM_MODEL: 'qwen2.5:7b' }), fetchImpl })
+  const r1 = mockRes()
+  await handler(mockReq('GET'), r1)
+  assert.deepEqual(JSON.parse(r1.body), { status: 'ok', serverSide: true }) // tampoco expone la lista de modelos
+  let sentModel = ''
+  const capture = async (url, opts = {}) => { if (opts.body) sentModel = JSON.parse(opts.body).model; return fetchImpl(url, opts) }
+  const h2 = createLlmHandler({ getConfig: () => llmConfig({ LLM_API_URL: 'http://ollama:11434', LLM_MODEL: 'qwen2.5:7b' }), fetchImpl: capture })
+  const r2 = mockRes()
+  await h2(mockReq('POST', { model: 'otro-modelo', messages: [{ role: 'user', content: 'Hola' }] }), r2)
+  assert.equal(sentModel, 'qwen2.5:7b') // el navegador no puede cambiar el modelo
+  assert.ok(seen.includes('http://ollama:11434/v1/models'))
 })
 
 test('createEmbedHandler: éxito y respaldo 501 cuando no está soportado', async () => {

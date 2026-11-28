@@ -4,7 +4,7 @@ import { defineConfig, loadEnv } from 'vite'
 import { Sol } from 'buildsol'
 import { createTtsHandler } from './server/tts.js'
 import { createSttHandler } from './server/stt.js'
-import { createLlmHandler } from './server/llm.js'
+import { createLlmHandler, llmConfig } from './server/llm.js'
 import { createEmbedHandler } from './server/embed.js'
 import { createBrainStoreHandler } from './server/brain-store.js'
 import { createConnectorsHandler } from './server/connectors.js'
@@ -24,7 +24,7 @@ function hifaApi(env) {
   const tts = createTtsHandler({ getSol })
   const stt = createSttHandler({ getSol, auth })
   const llm = createLlmHandler({
-    getConfig: () => ({ url: env.SHONNY_PROXY_URL || 'http://localhost:3000', token: env.SHONNY_PROXY_TOKEN || '' }),
+    getConfig: () => llmConfig(env),
     auth,
   })
   const embed = createEmbedHandler({

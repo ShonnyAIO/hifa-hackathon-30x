@@ -36,6 +36,7 @@ const MESSAGES = {
   403: 'La clave de Sol no tiene permiso para transcribir.',
   413: 'La nota de voz es demasiado larga (máximo 5 minutos).',
   415: 'Sol no acepta ese formato de audio.',
+  422: 'No se detectó voz en la grabación. Revisa en Chrome que el micrófono correcto esté activo y habla cerca de él.',
   429: 'Sol está limitando las solicitudes; intenta en unos segundos.',
 }
 
@@ -74,7 +75,8 @@ export function createSttHandler({ getSol, auth = async () => ({ ok: true }), li
       if (e instanceof APIError) {
         const status = e.status && e.status >= 400 ? e.status : 502
         log.warn?.(`[stt] Sol ${status} ${e.code || ''} request_id=${e.requestId || '-'}`)
-        return fail(res, status >= 500 ? 502 : status, e.code || 'sol_error', MESSAGES[status] || 'Sol no pudo transcribir el audio.')
+        const message = e.code === 'no_speech' ? MESSAGES[422] : MESSAGES[status] || (status >= 500 ? 'Sol tuvo un problema temporal; intenta de nuevo.' : 'Sol no pudo transcribir el audio.')
+        return fail(res, status >= 500 ? 502 : status, e.code || 'sol_error', message)
       }
       if (e instanceof AbortError) return
       if (e instanceof TimeoutError) return fail(res, 504, 'timeout', 'Sol tardó demasiado en transcribir.')

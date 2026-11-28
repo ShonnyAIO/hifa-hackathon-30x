@@ -6,7 +6,7 @@ export const BRAND = {
   tagline: 'Clones Cognitivos sobre tu Segundo Cerebro',
   // Las hifas son los filamentos del micelio: llevan lo que sabe una parte de la red a todas las demás.
   meaning: 'Las hifas son los filamentos que forman el micelio y transportan nutrientes e información por toda la red. Hifa hace lo mismo con el conocimiento de cada persona: lo lleva, a través de su Clon, a quien lo necesita sin interrumpirla.',
-  author: 'Desarrollado por ShonnyOS (Jonathan Torres)',
+  author: 'Desarrollado por el equipo ShonnyOS',
   event: 'Hackathon 30X',
   challenge: 'Reto Mycelium · «Comienza con tu Segundo Cerebro»',
   disclaimer: 'Prototipo creado para el Hackathon 30X en respuesta al reto de Mycelium. No es un producto oficial de Mycelium; Mycelium y su marca pertenecen a sus fundadoras.',

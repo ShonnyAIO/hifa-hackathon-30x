@@ -8,7 +8,7 @@
 
 Prototipo creado para el **Hackathon 30X**, en respuesta al **reto de Mycelium «Comienza con tu Segundo Cerebro»**. No es un producto oficial de Mycelium; Mycelium y su marca pertenecen a sus fundadoras. El logo de 30X se usa solo para identificar el evento donde participa el proyecto.
 
-Desarrollado por **ShonnyOS (Jonathan Torres)**.
+Desarrollado por el **equipo ShonnyOS**.
 
 Hifa captura la memoria de una persona (conocimiento, experiencias, anécdotas, arrepentimientos, criterios y tendencias) y la convierte en un Clon que responde con esa memoria, cita de dónde sale cada dato y dice cuando no lo sabe.
 
@@ -33,7 +33,7 @@ Todas las claves viven solo en el servidor: ninguna variable usa el prefijo `VIT
 
 | Endpoint | Servicio | Variables |
 |---|---|---|
-| `/api/llm` | ShonnyProxy (compatible con OpenAI, multiproveedor) | `SHONNY_PROXY_URL`, `SHONNY_PROXY_TOKEN` |
+| `/api/llm` | Motor de IA compatible con OpenAI: ShonnyProxy, el modelo de la empresa o uno local | `LLM_API_URL`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_TIMEOUT_MS` (o `SHONNY_PROXY_*`) |
 | `/api/tts` | Sol · buildsol.ai: voz del Clon (SDK `buildsol`, plan Plus) | `SOL_API_KEY` |
 | `/api/stt` | Sol: notas de voz a texto para Conversar y la entrevista del registro (se cobra en USD aparte) | `SOL_API_KEY` |
 | `/api/embed` | Embeddings para búsqueda semántica (opcional) | `EMBEDDINGS_API_URL`, `EMBEDDINGS_API_KEY`, `EMBEDDINGS_MODEL` |
@@ -41,6 +41,19 @@ Todas las claves viven solo en el servidor: ninguna variable usa el prefijo `VIT
 | `/api/connectors` | Slack y Google (opcional) | `SLACK_BOT_TOKEN`, `GOOGLE_ACCESS_TOKEN` |
 
 Sin ShonnyProxy, cada sección cae a modo local. Sin `SOL_API_KEY`, `/api/tts` responde 503 con instrucciones.
+
+## Usar el modelo de la empresa o uno local
+
+Hifa no depende de un proveedor: el servidor habla con cualquier API compatible con OpenAI. Así, la información de una empresa puede quedarse bajo su propio contrato, o dentro de su red.
+
+- **Modelo de la empresa:** apunta `LLM_API_URL` y `LLM_API_KEY` al servicio que ya tiene contratado y fija `LLM_MODEL`. Pruébalo antes: no todos los servicios usan exactamente el formato de OpenAI.
+- **Modelo local con Ollama:**
+  ```bash
+  ollama pull qwen2.5:7b
+  ollama serve
+  ```
+  En `.env.local`: `LLM_API_URL=http://localhost:11434`, `LLM_MODEL=qwen2.5:7b` y, sin GPU, `LLM_TIMEOUT_MS=180000`. Reinicia `npm run dev`.
+- **Lo que no cubre:** la voz y las notas de voz siguen pasando por Sol, y los embeddings usan `EMBEDDINGS_API_URL` (Ollama también los ofrece en `/v1/embeddings`).
 
 ## Observaciones de la revisión (28 nov 2026)
 
