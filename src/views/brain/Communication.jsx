@@ -43,7 +43,6 @@ export default function Communication({ brain }) {
           <Button variant="ghost" disabled={!raw.trim()} onClick={generate}>Solo estructura (sin IA)</Button>
         </div>
         {ai.error && <p className="text-xs text-amber-200">{ai.error} Usa "Solo estructura" mientras tanto.</p>}
-        {ai.provider && !ai.loading && <Badge tone="neural">Redactado por {ai.provider} vía ShonnyProxy</Badge>}
       </Card>
 
       <div className="space-y-4">

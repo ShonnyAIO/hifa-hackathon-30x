@@ -1,4 +1,5 @@
-// Conector a IA: por defecto usa /api/llm en el servidor (la clave de ShonnyProxy nunca entra al navegador).
+// Conector a IA: por defecto usa /api/llm en el servidor (la clave del proxy nunca entra al navegador).
+// La interfaz no muestra qué proveedor o modelo respondió: es información interna.
 // Si el usuario configura una URL manual en "Motor IA", puede apuntar directo a su instancia.
 import { MEMORY_TYPES } from './brain.js'
 
@@ -43,15 +44,15 @@ export async function chat(messages, cfg = getCfg()) {
       body: JSON.stringify(serverMode ? { messages } : { model: 'shonny-proxy-unified', messages }),
     })
   } catch (e) {
-    throw new Error(e.name === 'TimeoutError' ? 'ShonnyProxy tardó más de 60 s.' : `No hay conexión con el motor IA${cfg.url ? ` en ${cfg.url}` : ''}.`)
+    throw new Error(e.name === 'TimeoutError' ? 'El motor de IA tardó más de 60 s.' : 'Sin conexión con el motor de IA.')
   }
   if (r.status === 401) throw new Error('Inicia sesión en tu cuenta de Hifa (o escribe el código de acceso en "Motor IA") para usar la IA.')
   const d = await r.json().catch(() => ({}))
   if (!r.ok) throw new Error(d.error?.message || `Motor IA respondió ${r.status}.`)
-  if (d.error) throw new Error(d.error.message || 'Todos los proveedores fallaron.')
+  if (d.error) throw new Error('El motor de IA no pudo responder; intenta de nuevo.')
   const text = (serverMode ? d.text : d.choices?.[0]?.message?.content)?.trim()
   if (!text) throw new Error('El proveedor devolvió una respuesta vacía.')
-  return { text, provider: d.provider || 'ShonnyProxy' }
+  return { text }
 }
 
 // Embeddings opcionales para búsqueda semántica; devuelve null si el servidor no tiene embeddings activos.

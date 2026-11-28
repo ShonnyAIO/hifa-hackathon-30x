@@ -25,7 +25,7 @@ Para trabajar en la UI, levántala y mírala en el navegador (escritorio 1440 px
 
 | Archivo | Qué es |
 |---|---|
-| `src/App.jsx` | Shell: barra lateral (escritorio) y barra inferior + hoja "Más" (móvil), rutas `#/…`, tour para jueces, franja de la demo con selector de modelo decorativo |
+| `src/App.jsx` | Shell: barra lateral (escritorio) y barra inferior + hoja "Más" (móvil), rutas `#/…`, tour para jueces, franja de la demo (aviso de datos de ejemplo y botón del tour) |
 | `src/useBrain.js` | Estado del cerebro (localStorage `mycelium.brain.v1`), importar/exportar/borrar, `useRoute` con hash |
 | `src/brain.js` | Lógica pura: tipos de memoria, `validateBrain` (frontera de confianza al importar), búsqueda léxica, detector de tono/"humo", borradores, planes de práctica |
 | `src/llm.js` | Cliente de ShonnyProxy (`/v1/chat/completions`, compatible con OpenAI), `persona()` y bloque de memoria con citas `[n]` |

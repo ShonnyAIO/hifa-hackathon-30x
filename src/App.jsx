@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import {
-  Palette, Cpu, ChevronDown, PlayCircle, X, ArrowRight, ArrowLeft, UserPlus, Network, Bot, ShieldCheck,
+  Palette, ChevronDown, PlayCircle, X, ArrowRight, ArrowLeft, UserPlus, Network, Bot, ShieldCheck,
   House, MessageCircleQuestion, AudioLines, Presentation, Activity, TrendingUp, Sprout, BookOpen, Ellipsis, Download, Upload, Trash2, Database,
 } from 'lucide-react'
-import { MODELS } from './data'
 import Onboarding from './views/Onboarding'
 import TalentMap from './views/TalentMap'
 import Agent from './views/Agent'
@@ -45,7 +44,6 @@ const DEMO = [
 const BOTTOM = ['inicio', 'preguntar', 'comunicar', 'crecer']
 
 const TOUR = [
-  { to: 'demo/onboarding', target: '#tour-model', title: 'Motor IA agnóstico', text: 'La memoria vive en el Segundo Cerebro, no en el proveedor. Cambia de modelo en vivo y todo sigue funcionando.' },
   { to: 'demo/onboarding', target: '#tour-onboarding', title: 'Día 1: nace el Clon', text: 'Mateo define su estilo, su nivel de autonomía y responde la entrevista de memoria: anécdotas, arrepentimientos y criterio.' },
   { to: 'demo/mapa', target: '#tour-graph', title: 'Mapa de talento y memoria', text: 'Cada fuente alimenta a los Clones. Filtra por Bus Factor para ver los silos críticos y consulta a un Clon sin interrumpir a la persona.' },
   { to: 'demo/agente', target: '#tour-cases', title: 'Agente gestor en acción', text: 'Tres casos diarios: escudo anti-interrupciones, delegación por habilidades blandas y reporte ejecutivo con riesgo al instante.' },
@@ -96,33 +94,10 @@ function DataMenu({ b }) {
   )
 }
 
-function DemoBar({ model, setModel, startTour }) {
-  const [open, setOpen] = useState(false)
+function DemoBar({ startTour }) {
   return (
     <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-zinc-800 pb-4">
       <p className="mr-auto text-sm text-zinc-400"><span className="font-medium text-violet-300">Demo</span> con datos de ejemplo<span className="hidden sm:inline"> (equipo de Mateo)</span>. <a href="#/inicio" className="text-emerald-400 underline-offset-2 hover:underline">Ir a mi Clon</a></p>
-      <div id="tour-model" className="relative rounded-lg">
-        <button onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open}
-          className="flex min-h-10 items-center gap-2 rounded-lg border border-zinc-800 bg-panel px-3 text-sm hover:border-zinc-700">
-          <Cpu className="size-4 text-violet-400" aria-hidden />
-          <span className="size-2 rounded-full" style={{ background: model.color }} />
-          <span className="whitespace-nowrap font-medium">{model.name}</span>
-          <ChevronDown className="size-4 text-zinc-400" aria-hidden />
-        </button>
-        {open && (
-          <ul role="listbox" className="rise absolute right-0 z-30 mt-2 w-64 overflow-hidden rounded-lg border border-zinc-800 bg-panel shadow-2xl">
-            {MODELS.map((m) => (
-              <li key={m.id}>
-                <button role="option" aria-selected={m.id === model.id} onClick={() => { setModel(m); setOpen(false) }}
-                  className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-zinc-800 ${m.id === model.id ? 'bg-zinc-800/60' : ''}`}>
-                  <span className="size-2 rounded-full" style={{ background: m.color }} /><span className="flex-1">{m.name}</span><span className="text-xs text-zinc-400">{m.vendor}</span>
-                </button>
-              </li>
-            ))}
-            <li className="border-t border-zinc-800 px-3 py-2 text-xs text-zinc-400">La memoria no depende del proveedor.</li>
-          </ul>
-        )}
-      </div>
       <button onClick={startTour} className="flex min-h-10 items-center gap-2 rounded-lg border border-violet-500/40 px-3 text-sm text-violet-200 hover:bg-violet-500/10"><PlayCircle className="size-4" />Tour</button>
     </div>
   )
@@ -132,7 +107,6 @@ export default function App() {
   const b = useBrain()
   const account = useAccount(b.brain, b.setBrain)
   const [route, go] = useRoute('inicio')
-  const [model, setModel] = useState(MODELS[0])
   const [tour, setTour] = useState(-1)
   const [more, setMore] = useState(false)
 
@@ -158,7 +132,7 @@ export default function App() {
 
   let view
   if (route === 'marca') view = <BrandGuide />
-  else if (isDemo && demoViews[route]) view = <><DemoBar model={model} setModel={setModel} startTour={() => setTour(0)} />{demoViews[route]}</>
+  else if (isDemo && demoViews[route]) view = <><DemoBar startTour={() => setTour(0)} />{demoViews[route]}</>
   // Sin Supabase (modo local) se crea el Clon sin cuenta; con Supabase, primero cuenta o demo.
   else if (!b.brain.profile && account.configured !== false && !account.session) view = <div id="tour-mybrain"><Welcome account={account} go={go} onExample={b.setBrain} /></div>
   else if (!b.brain.profile) view = <div id="tour-mybrain"><Setup onDone={b.setBrain} onImport={b.importFile} cloud={Boolean(account.session)} /></div>

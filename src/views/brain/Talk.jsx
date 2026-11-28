@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2, AlertTriangle, Cpu, ListChecks, Plus, Trash2, Keyboard } from 'lucide-react'
+import { Loader2, AlertTriangle, ListChecks, Plus, Trash2, Keyboard } from 'lucide-react'
 import { search, uid, parseNeeds, mergeNeeds, PRIORITIES } from '../../brain'
 import { persona, memoryBlock, contextFor, chat } from '../../llm'
 import { Badge, MicButton, SpeakButton, inputCls } from '../../ui'
@@ -42,7 +42,7 @@ export default function Talk({ brain, update }) {
         ...history,
         { role: 'user', content: `${memoryBlock(ctx)}\n\nCHECKLIST ACTUAL:\n${needs.filter((n) => !n.done).map((n) => `- ${n.text}`).join('\n') || '(vacío)'}\n\nPERSONA: ${text}` },
       ])
-      patch({ loading: false, text: r.text, provider: r.provider })
+      patch({ loading: false, text: r.text })
       extractNeeds(text, r.text, needs).then((found) => found.length && setNeeds((cur) => mergeNeeds(cur, found))).catch(() => {})
     } catch (e) {
       patch({ loading: false, error: e.message, hits })
@@ -73,7 +73,6 @@ export default function Talk({ brain, update }) {
                 <div className="border-l-2 border-violet-500/60 pl-4">
                   <p className="whitespace-pre-wrap leading-relaxed text-zinc-100">{plain(t.text)}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1"><Cpu className="size-3.5" />{t.provider} vía ShonnyProxy</span>
                     <SpeakButton text={t.text} compact autoPlay label="Escuchar de nuevo" />
                   </div>
                 </div>

@@ -61,11 +61,11 @@ export function createLlmHandler({
     if (req.method === 'GET') {
       try {
         const r = await fetchImpl(`${baseUrl}/health`, { signal: AbortSignal.timeout(6000) })
-        if (!r.ok) return sendJson(res, 502, { error: { code: 'upstream_error', message: `ShonnyProxy respondió ${r.status}.` } })
-        const h = await r.json()
-        return sendJson(res, 200, { ...h, serverSide: true })
+        if (!r.ok) return sendJson(res, 502, { error: { code: 'upstream_error', message: `El motor de IA respondió ${r.status}.` } })
+        // Solo el estado: qué proveedores y modelos hay detrás es información interna.
+        return sendJson(res, 200, { status: 'ok', serverSide: true })
       } catch {
-        return sendJson(res, 502, { error: { code: 'connection_error', message: 'Sin conexión con ShonnyProxy desde el servidor.' } })
+        return sendJson(res, 502, { error: { code: 'connection_error', message: 'Sin conexión con el motor de IA.' } })
       }
     }
 
@@ -106,20 +106,20 @@ export function createLlmHandler({
         body: JSON.stringify({ model, messages }),
       })
     } catch (e) {
-      const msg = e.name === 'TimeoutError' ? 'ShonnyProxy tardó más de 60 s.' : 'No hay conexión con ShonnyProxy desde el servidor.'
+      const msg = e.name === 'TimeoutError' ? 'El motor de IA tardó más de 60 s.' : 'Sin conexión con el motor de IA.'
       return sendJson(res, e.name === 'TimeoutError' ? 504 : 502, { error: { code: 'upstream_timeout', message: msg } })
     }
 
     if (!r.ok) {
       return sendJson(res, r.status === 401 ? 502 : r.status, {
-        error: { code: 'upstream_error', message: r.status === 401 ? 'Token de ShonnyProxy rechazado en el servidor.' : `ShonnyProxy respondió ${r.status}.` },
+        error: { code: 'upstream_error', message: r.status === 401 ? 'El motor de IA rechazó la credencial del servidor.' : `El motor de IA respondió ${r.status}.` },
       })
     }
 
     const d = await r.json()
-    if (d.error) return sendJson(res, 502, { error: { code: 'provider_error', message: d.error.message || 'Todos los proveedores fallaron.' } })
+    if (d.error) return sendJson(res, 502, { error: { code: 'provider_error', message: 'El motor de IA no pudo responder; intenta de nuevo.' } })
     const text = d.choices?.[0]?.message?.content?.trim()
     if (!text) return sendJson(res, 502, { error: { code: 'empty_response', message: 'El proveedor devolvió una respuesta vacía.' } })
-    return sendJson(res, 200, { text, provider: d.provider || 'ShonnyProxy', serverSide: true })
+    return sendJson(res, 200, { text, serverSide: true })
   }
 }

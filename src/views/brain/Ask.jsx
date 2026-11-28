@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowUp, Loader2, AlertTriangle, Cpu, Quote, ShieldCheck, Mic2, ArrowUpRight } from 'lucide-react'
+import { ArrowUp, Loader2, AlertTriangle, Quote, ShieldCheck, Mic2, ArrowUpRight } from 'lucide-react'
 import { MEMORY_TYPES, search } from '../../brain'
 import { persona, memoryBlock, contextFor, chat, embed } from '../../llm'
 import { Badge, SpeakButton } from '../../ui'
@@ -36,7 +36,7 @@ export default function Ask({ brain }) {
     const patch = (p) => setTurns((t) => t.map((x) => (x.id === turn.id ? { ...x, ...p } : x)))
     try {
       const r = await chat([{ role: 'system', content: persona(brain.profile) }, { role: 'user', content: `${memoryBlock(ctx)}\n\nPREGUNTA: ${text}` }])
-      patch({ loading: false, text: r.text, provider: r.provider })
+      patch({ loading: false, text: r.text })
     } catch (e) {
       patch({ loading: false, error: e.message })
     }
@@ -58,7 +58,6 @@ export default function Ask({ brain }) {
               <div className="border-l-2 border-violet-500/60 pl-4">
                 <p className="whitespace-pre-wrap leading-relaxed text-zinc-100">{plain(t.text)}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-zinc-400">
-                  <span className="inline-flex items-center gap-1"><Cpu className="size-3.5" />{t.provider} vía ShonnyProxy</span>
                   <SpeakButton text={t.text} compact />
                 </div>
                 <details className="mt-3 text-sm">

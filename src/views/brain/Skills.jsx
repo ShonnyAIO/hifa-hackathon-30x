@@ -15,7 +15,7 @@ export default function Skills({ brain, update }) {
     setAiFor(s.id)
     const done = brain.practice.filter((p) => p.skillId === s.id).map((p) => p.note).slice(-5).join('; ') || 'ninguna'
     const r = await ai.run([{ role: 'system', content: persona(brain.profile) }, { role: 'user', content: `${memoryBlock(search(brain.memories, s.name, 5))}\n\nDATOS:\nHabilidad: ${s.name} (${s.kind === 'dura' ? 'dura/técnica' : 'blanda'}). Nivel ${s.level}/5, meta ${s.target}/5.\nPrácticas ya registradas: ${done}.\n\nDiseña un plan de 4 semanas para cerrar la brecha, adaptado a mi rol: una acción concreta y medible por semana y cómo sabré que mejoré. Habla como mentor, en viñetas.` }])
-    if (r) set(s.id, { plan: { text: r.text, provider: r.provider, date: new Date().toISOString() } }) // se guarda solo
+    if (r) set(s.id, { plan: { text: r.text, date: new Date().toISOString() } }) // se guarda solo
   }
 
   const set = (id, patch) => update((b) => ({ skills: b.skills.map((s) => s.id === id ? { ...s, ...patch } : s) }))

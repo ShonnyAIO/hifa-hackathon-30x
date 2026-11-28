@@ -73,13 +73,13 @@ test('createLlmHandler: GET salud y POST chat con token en servidor', async () =
   const r1 = mockRes()
   await handler(mockReq('GET'), r1)
   assert.equal(r1.statusCode, 200)
-  assert.equal(JSON.parse(r1.body).serverSide, true)
+  assert.deepEqual(JSON.parse(r1.body), { status: 'ok', serverSide: true }) // sin lista de proveedores
 
   const r2 = mockRes()
   await handler(mockReq('POST', { messages: [{ role: 'user', content: 'Hola' }] }), r2)
   assert.equal(r2.statusCode, 200)
   assert.equal(seenAuth, 'Bearer srv-secret')
-  assert.equal(JSON.parse(r2.body).text, 'Respuesta [1]')
+  assert.deepEqual(JSON.parse(r2.body), { text: 'Respuesta [1]', serverSide: true }) // sin nombre del proveedor
 })
 
 test('createEmbedHandler: éxito y respaldo 501 cuando no está soportado', async () => {

@@ -1,11 +1,5 @@
 // Datos de demo: todo es local, no hay llamadas a APIs externas.
 
-export const MODELS = [
-  { id: 'claude', name: 'Claude Opus 5.5', vendor: 'Anthropic', color: '#d97757' },
-  { id: 'gemini', name: 'Gemini 3.5 Flash', vendor: 'Google', color: '#4f8ff7' },
-  { id: 'proxy', name: 'ShonnyProxy · Auto', vendor: 'Multi-proveedor', color: '#10b981' },
-]
-
 export const SOURCES = [
   { id: 'github', name: 'GitHub', detail: '42 repos · 3.1k commits', docs: 3120 },
   { id: 'clickup', name: 'ClickUp / Linear', detail: 'Sprint 14 · 186 tareas', docs: 186 },

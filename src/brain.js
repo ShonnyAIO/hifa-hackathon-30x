@@ -100,7 +100,7 @@ export function validateBrain(raw) {
     skills: arr(raw.skills, 50).filter((s) => s && str(s.name).trim()).map((s) => ({
       id: str(s.id, 40) || uid(), name: str(s.name, 60).trim(), kind: s.kind === 'blanda' ? 'blanda' : 'dura',
       level: num(s.level, 1, 5, 2), target: num(s.target, 1, 5, 4),
-      plan: s.plan && str(s.plan.text).trim() ? { text: str(s.plan.text, 8000).trim(), provider: str(s.plan.provider, 60), date: str(s.plan.date, 30) } : undefined,
+      plan: s.plan && str(s.plan.text).trim() ? { text: str(s.plan.text, 8000).trim(), date: str(s.plan.date, 30) } : undefined,
     })),
     indicators: arr(raw.indicators, 50).filter((i) => i && str(i.name).trim()).map((i) => ({
       id: str(i.id, 40) || uid(), name: str(i.name, 60).trim(), unit: str(i.unit, 12),

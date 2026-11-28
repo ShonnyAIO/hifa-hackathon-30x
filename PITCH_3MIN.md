@@ -15,20 +15,19 @@ Guía cronometrada para presentar **Hifa** usando el **Tour para jueces** (Demo 
 ### 0:00 – 0:25 · El problema (sin pantalla compleja)
 > «En las empresas el conocimiento crítico no vive en documentos: vive en la cabeza de las personas. Cuando alguien sale, cambia de rol o se satura de interrupciones, el equipo se frena. **Hifa** es nuestro prototipo de Clones Cognitivos sobre un Segundo Cerebro —no oficial, creado por ShonnyOS para el reto de Mycelium en el Hackathon 30X— para que cada persona trabaje en conjunto con su propio clon.»
 
-### 0:25 – 1:25 · Demo del reto con el Tour para jueces (pasos 1 a 5)
+### 0:25 – 1:25 · Demo del reto con el Tour para jueces (pasos 1 a 4)
 Pulsar **Tour para jueces** en la barra lateral:
-1. **Motor IA agnóstico (10 s):** cambia de modelo en el selector. «La memoria vive en el Segundo Cerebro, no en el proveedor de IA.»
-2. **Onboarding del Clon (15 s):** muestra estilo, autonomía (producción bloqueada a aprobación humana) y la entrevista de memoria tácita. Pulsa **Continuar a fuentes** (ya visible arriba sin scroll).
-3. **Mapa de talento y memoria (15 s):** haz clic en **Clon de Mateo** (las demás líneas se atenúan) y luego en el filtro **Riesgo de bus factor**. «Detectamos 2 silos críticos y el clon responde sin interrumpir a Mateo.»
-4. **Agente gestor (10 s):** menciona los 3 casos: escudo anti-interrupciones, delegación por habilidades blandas y reporte ejecutivo.
-5. **Gobernanza (10 s):** «Cada área ve solo lo que debe; credenciales y salarios nunca salen de su dueño.»
+1. **Onboarding del Clon (15 s):** muestra estilo, autonomía (producción bloqueada a aprobación humana) y la entrevista de memoria tácita. Pulsa **Continuar a fuentes** (ya visible arriba sin scroll).
+2. **Mapa de talento y memoria (15 s):** haz clic en **Clon de Mateo** (las demás líneas se atenúan) y luego en el filtro **Riesgo de bus factor**. «Detectamos 2 silos críticos y el clon responde sin interrumpir a Mateo.»
+3. **Agente gestor (10 s):** menciona los 3 casos: escudo anti-interrupciones, delegación por habilidades blandas y reporte ejecutivo.
+4. **Gobernanza (10 s):** «Cada área ve solo lo que debe; credenciales y salarios nunca salen de su dueño.»
 
-### 1:25 – 2:35 · Mi Clon en vivo con datos reales (paso 6 del Tour)
-Avanza al paso 6 (**Inicio** de Mi Clon) y pasa a **Preguntar**:
+### 1:25 – 2:35 · Mi Clon en vivo con datos reales (paso 5 del Tour)
+Avanza al paso 5 (**Inicio** de Mi Clon) y pasa a **Preguntar**:
 - **Truco de ritmo:** ShonnyProxy tarda entre **3.5 s y 15 s** según proveedor. Lanza la pregunta primero y, mientras responde, explica en voz alta: *«Esto consulta mi memoria real en JSON, cita la fuente `[n]`, y si algo no existe en mi memoria no lo inventa.»*
 - Cuando llegue la respuesta, pulsa **Escuchar** (`SpeakButton`) 4–5 segundos para mostrar la voz en streaming (~1.8 s) y pasa brevemente por **Comunicar** («quita el humo y deja `[dato]` si falta evidencia»).
 
-### 2:35 – 3:00 · Marca Hifa y cierre (paso 7 del Tour)
+### 2:35 – 3:00 · Marca Hifa y cierre (paso 6 del Tour)
 Avanza a **Marca** (`#/marca`):
 > «Construimos Hifa con identidad propia, accesibilidad WCAG AA verificada, motor IA agnóstico y separación estricta entre demo y producto real. Hifa no reemplaza a las personas: protege su foco y multiplica su criterio.»
 

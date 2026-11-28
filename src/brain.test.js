@@ -21,7 +21,7 @@ assert.equal(b.memories.length, 1)
 assert.equal(b.memories[0].type, 'conocimiento')
 assert.equal(b.skills[0].level, 5)
 const bp = validateBrain({ skills: [{ name: 'Pitch', plan: { text: ' Semana 1 ', provider: 'Gemini', date: '2026-11-28' } }, { name: 'SQL', plan: { text: '  ' } }] })
-assert.deepEqual(bp.skills[0].plan, { text: 'Semana 1', provider: 'Gemini', date: '2026-11-28' })
+assert.deepEqual(bp.skills[0].plan, { text: 'Semana 1', date: '2026-11-28' }) // el proveedor no se guarda
 assert.equal(bp.skills[1].plan, undefined)
 assert.deepEqual(validateBrain(EMPTY).memories, [])
 const bv = validateBrain({
