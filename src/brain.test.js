@@ -1,0 +1,47 @@
+// Autoverificación: node src/brain.test.js
+import assert from 'node:assert/strict'
+import { search, cosineSimilarity, validateBrain, indicatorStatus, toneWarnings, draftMessage, practicePlan, EMPTY } from './brain.js'
+
+const mems = [
+  { id: '1', text: 'El webhook de inventario usa idempotency key en Redis', tags: [], embedding: [1, 0, 0] },
+  { id: '2', text: 'Nunca desplegar un viernes sin rollback', tags: ['despliegue'], embedding: [0, 1, 0] },
+]
+assert.equal(search(mems, '¿Cómo funciona el WEBHOOK de inventario?')[0].id, '1')
+assert.equal(search(mems, 'despliegue')[0].id, '2')
+assert.deepEqual(search(mems, 'que de la'), [])
+assert.equal(cosineSimilarity([1, 0], [1, 0]), 1)
+assert.equal(cosineSimilarity([1, 0], [0, 1]), 0)
+assert.equal(search(mems, 'pregunta sin palabras clave', 3, [0.1, 0.99, 0])[0].id, '2')
+
+assert.throws(() => validateBrain(null))
+assert.throws(() => validateBrain({ profile: { name: '  ' } }))
+const b = validateBrain({ profile: { name: 'Ana', style: 'hack' }, memories: [{ text: 'x', type: 'raro' }, { text: '' }], skills: [{ name: 'SQL', level: 99 }] })
+assert.equal(b.profile.style, 'directo')
+assert.equal(b.memories.length, 1)
+assert.equal(b.memories[0].type, 'conocimiento')
+assert.equal(b.skills[0].level, 5)
+const bp = validateBrain({ skills: [{ name: 'Pitch', plan: { text: ' Semana 1 ', provider: 'Gemini', date: '2026-11-28' } }, { name: 'SQL', plan: { text: '  ' } }] })
+assert.deepEqual(bp.skills[0].plan, { text: 'Semana 1', provider: 'Gemini', date: '2026-11-28' })
+assert.equal(bp.skills[1].plan, undefined)
+assert.deepEqual(validateBrain(EMPTY).memories, [])
+const bv = validateBrain({
+  profile: { name: 'Ana', voiceId: 'voice_123', voiceConsent: true },
+  memories: [{ text: 'con vector', embedding: [0.5, -0.5] }],
+})
+assert.equal(bv.profile.voiceId, 'voice_123')
+assert.equal(bv.profile.voiceConsent, true)
+assert.deepEqual(bv.memories[0].embedding, [0.5, -0.5])
+const bNoConsent = validateBrain({ profile: { name: 'Ana', voiceId: 'voice_123', voiceConsent: false } })
+assert.equal(bNoConsent.profile.voiceId, undefined)
+
+assert.equal(indicatorStatus({ direction: 'max', threshold: 3, history: [{ v: 5 }] }), 'alerta')
+assert.equal(indicatorStatus({ direction: 'min', threshold: 3, history: [{ v: 5 }] }), 'ok')
+assert.equal(indicatorStatus({ direction: 'min', threshold: 3, history: [] }), 'sin-datos')
+
+assert.equal(toneWarnings('No es mi culpa, siempre pasa lo mismo').length, 2)
+assert.equal(toneWarnings('El release sale el jueves.').length, 0)
+assert.equal(toneWarnings('Es una tecnología revolucionaria, necesito presupuesto').length, 2)
+assert.equal(toneWarnings('Redujimos la conciliación a 10 minutos.').length, 0)
+assert.match(draftMessage({ audience: 'Dirección', goal: 'Informar un retraso', raw: 'se atrasó', style: 'ejecutivo', name: 'Ana' }), /^Equipo de Dirección:[\s\S]*Nueva fecha y plan[\s\S]*Ana$/)
+assert.equal(practicePlan({ name: 'Negociación', kind: 'blanda' }).length, 3)
+console.log('brain.js OK')

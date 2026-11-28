@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Jonathan Torres",
+    "role": "Analista en Innovación de Procesos de Negocio · Full Stack Developer",
+    "area": "Innovación & Tecnología",
+    "style": "ejecutivo",
+    "interests": [
+      "software architecture",
+      "startup",
+      "innovation",
+      "AI agents",
+      "ERP"
+    ]
+  },
+  "memories": [
+    {
+      "id": "cv-01",
+      "type": "experiencia",
+      "text": "En Canguro C.A desarrollé un lector de pagos móviles con IA: las tiendas de todo el país reportan a un bot de Telegram y reciben respuesta precisa. Mejoró 80 % la eficiencia y organización del equipo de finanzas (ingresos y egresos). En producción con AWS y Firebase.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "canguro",
+        "ia",
+        "finanzas",
+        "telegram",
+        "impacto"
+      ],
+      "date": "2025-06-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-02",
+      "type": "experiencia",
+      "text": "En Canguro C.A automaticé con Python la conciliación de ventas contra movimientos bancarios: finanzas obtiene el resultado en menos de 10 minutos.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "canguro",
+        "python",
+        "conciliacion",
+        "finanzas"
+      ],
+      "date": "2025-03-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-03",
+      "type": "experiencia",
+      "text": "En Canguro C.A hice un script en Python que extrae las comisiones de recargas del proveedor y valida más de 100.000 registros en menos de 24 horas.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "canguro",
+        "python",
+        "datos",
+        "finanzas"
+      ],
+      "date": "2025-04-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-04",
+      "type": "experiencia",
+      "text": "Diseñé una arquitectura ETL automatizada en AWS y Google Cloud que genera reportes para inventario, operaciones, finanzas y directivos.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "arquitectura",
+        "etl",
+        "aws",
+        "gcp",
+        "directivos"
+      ],
+      "date": "2025-05-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-05",
+      "type": "experiencia",
+      "text": "Desarrollé un módulo de Odoo 17 para etiquetas de productos que valida precios y hace la conversión monetaria; lo usa el 100 % de las tiendas del país. También organicé roles y permisos en Odoo 17 para reducir el riesgo de manipulación de información entre roles.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "odoo",
+        "erp",
+        "precios",
+        "seguridad"
+      ],
+      "date": "2025-02-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-06",
+      "type": "experiencia",
+      "text": "Una app web que genera el CSV para imprimir etiquetas de almacén con un software de terceros duplicó la eficiencia del equipo de almacén y aceleró las entregas. Publicada en Cloudflare.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "almacen",
+        "etiquetas",
+        "cloudflare"
+      ],
+      "date": "2024-10-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-07",
+      "type": "experiencia",
+      "text": "Fui cofundador y Tech Lead de Komerzio C.A (2022–2025): un sistema médico MEAN con citas, guardias, notificaciones e IA para examen facial; un SaaS de CRM conectado a WhatsApp Cloud con conversaciones en tiempo real; y escalé Odoo 15 en AWS con balanceador de carga, EC2 y RDS para vender desde cualquier parte del mundo.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "emprendimiento",
+        "cofundador",
+        "saas",
+        "crm",
+        "aws",
+        "escalabilidad"
+      ],
+      "date": "2025-07-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-08",
+      "type": "experiencia",
+      "text": "En Itconectas construí el e-commerce de Farmaclick Adonay en WordPress: más de 100 pedidos diarios en toda Venezuela y actualización automática de más de 30.000 productos al día. También un sistema de afiliación de Tennis Shop que envía descuentos de cumpleaños a más de 2.000 clientes al mes.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "ecommerce",
+        "automatizacion",
+        "fidelizacion"
+      ],
+      "date": "2022-03-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-09",
+      "type": "experiencia",
+      "text": "Como Gerente de Tecnología en DiplomadosOnline (2018–2020) sincronicé al equipo con Trello, Mantis y Slack para que los directivos vieran la operación, y con videos instructivos de la metodología bajé los tickets de soporte.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "gerencia",
+        "directivos",
+        "gestion",
+        "soporte"
+      ],
+      "date": "2020-09-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-10",
+      "type": "experiencia",
+      "text": "En el Centro de Microscopía Electrónica de la UCV creo cursos inmersivos: salas en Hubs y FrameVR, recorridos 360 en JavaScript, objetos 3D en realidad aumentada y clases con Meta Quest 3, apoyados con IA generativa.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "ucv",
+        "webxr",
+        "docencia",
+        "innovacion"
+      ],
+      "date": "2025-10-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-11",
+      "type": "anecdota",
+      "text": "Mi primer trabajo fue en la barra de la panadería Global Pan (2015–2018). Atendía pedidos grandes de clientes ejecutivos y así me gané su confianza y sus referencias.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "clientes",
+        "ejecutivos",
+        "confianza"
+      ],
+      "date": "2018-03-01T00:00:00.000Z"
+    },
+    {
+      "id": "cv-12",
+      "type": "conocimiento",
+      "text": "Me formé en Ciencias de la Computación en la UCV (Ingeniería de Software, Planificación de Sistemas, Gestión de Procesos de Negocio, Innovación Tecnológica), con CS50 de Harvard, Code in Place de Stanford y diplomados en Inteligencia de Negocios, Bases de Datos y Desarrollo Web.",
+      "source": "CV de Jonathan Torres",
+      "tags": [
+        "formacion",
+        "ucv",
+        "harvard",
+        "stanford"
+      ],
+      "date": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "me-01",
+      "type": "criterio",
+      "text": "Me apasionan la innovación, el emprendimiento, la arquitectura de software y resolver problemas.",
+      "source": "Entrevista con el Clon (28 nov 2026)",
+      "tags": [
+        "innovacion",
+        "emprendimiento",
+        "arquitectura"
+      ],
+      "date": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "id": "me-02",
+      "type": "criterio",
+      "text": "Mi reto: hablar con gerentes, directivos e inversionistas generando impacto sin vender humo. Quiero contar el resultado con cifras que pueda defender, no con promesas.",
+      "source": "Entrevista con el Clon (28 nov 2026)",
+      "tags": [
+        "comunicacion",
+        "directivos",
+        "inversionistas",
+        "pitch"
+      ],
+      "date": "2026-11-28T00:00:00.000Z"
+    },
+    {
+      "id": "lab-01",
+      "type": "conocimiento",
+      "date": "2025-11-14T00:00:00.000Z",
+      "source": "Laboratorio 1 (UCV · IHC 2-2025)",
+      "tags": [
+        "pdcc-ihc",
+        "metodologia"
+      ],
+      "text": "Diseño con PDCC-IHC: un método ágil, iterativo e incremental de diseño de interfaces centrado en la usabilidad y el usuario. Etapas: Empatizar, Definir, Idear y Analizar, Diseñar, Prototipar y Entregar, con evaluación de usabilidad en cada una y varios ciclos hasta el producto final."
+    },
+    {
+      "id": "lab-02",
+      "type": "conocimiento",
+      "date": "2025-11-14T00:00:00.000Z",
+      "source": "Laboratorio 1 (UCV · IHC 2-2025)",
+      "tags": [
+        "empatia",
+        "encuestas",
+        "investigacion"
+      ],
+      "text": "En la fase de empatía observo al cliente en su contexto (qué hace, cómo y para qué) e indago con encuestas, cuestionarios y entrevistas de 10 a 20 preguntas. Qué quiere revela lo que necesita; cómo lo quiere valida la factibilidad técnica; para qué lo quiere muestra sus objetivos. Los resultados se miden con estadística y gráficos."
+    },
+    {
+      "id": "lab-03",
+      "type": "conocimiento",
+      "date": "2025-11-21T00:00:00.000Z",
+      "source": "Laboratorio 2 (UCV · IHC 2-2025)",
+      "tags": [
+        "analisis",
+        "competencia",
+        "requerimientos"
+      ],
+      "text": "Análisis de sistemas existentes: reviso al menos dos sistemas similares (o con soluciones parecidas si no hay iguales), tomo lo que los hace claros y cómodos, propongo mejoras a lo que falla y detecto funcionalidades ausentes. Con eso y la encuesta armo el mapa de empatía (necesidades, frustraciones, motivaciones) y los requerimientos funcionales por perfil de usuario."
+    },
+    {
+      "id": "lab-04",
+      "type": "conocimiento",
+      "date": "2025-11-28T00:00:00.000Z",
+      "source": "Laboratorio 3 (UCV · IHC 2-2025)",
+      "tags": [
+        "casos de uso",
+        "dcu",
+        "mod",
+        "modelado"
+      ],
+      "text": "Modelo casos de uso con actores, casos en infinitivo, asociación, «include» (obligatorio: para hacer A hay que hacer B) y «extend» (opcional: B extiende a A). El Modelo de Objetos del Dominio usa asociación, agregación (rombo vacío), composición (rombo lleno, inseparable), herencia, asociación ternaria y cardinalidades (1..*, 0..*, n..m). Herramienta: draw.io."
+    },
+    {
+      "id": "lab-05",
+      "type": "conocimiento",
+      "date": "2026-01-29T00:00:00.000Z",
+      "source": "Laboratorio 4 (UCV · IHC 2-2025)",
+      "tags": [
+        "arquitectura de informacion",
+        "mapa de contenido",
+        "taxonomia"
+      ],
+      "text": "Arquitectura de información con mapas de contenido: interfaces con atributos, acciones del actor, formularios de entrada, acciones del sistema, decisiones con condición y respuestas del sistema. Un buen mapa tiene claridad para todo el equipo, jerarquía entre categorías y modularidad para crecer."
+    },
+    {
+      "id": "lab-06",
+      "type": "conocimiento",
+      "date": "2026-02-05T00:00:00.000Z",
+      "source": "Laboratorio 5 (UCV · IHC 2-2025)",
+      "tags": [
+        "prototipo",
+        "balsamiq",
+        "baja fidelidad"
+      ],
+      "text": "El prototipo horizontal (baja fidelidad, Balsamiq) cubre muchas funcionalidades con poca profundidad para validar cómo se integran los módulos. Se construye a partir del mapa de contenido."
+    },
+    {
+      "id": "lab-07",
+      "type": "conocimiento",
+      "date": "2026-02-20T00:00:00.000Z",
+      "source": "Laboratorio 6 (UCV · IHC 2-2025)",
+      "tags": [
+        "guia de estilos",
+        "marca",
+        "design system",
+        "wcag"
+      ],
+      "text": "Una guía de estilos define logotipo (horizontal, vertical, positivo y negativo), paleta con valores HEX, contraste, tipografías y tamaños (títulos, párrafos, enlaces) y estilos de interacción (menú, botones, formularios, iconografía). Debe ser usable, educativa y actualizada."
+    },
+    {
+      "id": "lab-08",
+      "type": "conocimiento",
+      "date": "2026-02-27T00:00:00.000Z",
+      "source": "Laboratorio 7 (UCV · IHC 2-2025)",
+      "tags": [
+        "prototipo vertical",
+        "figma",
+        "uizard",
+        "alta fidelidad"
+      ],
+      "text": "El prototipo vertical (alta fidelidad, Figma) desarrolla completa una funcionalidad clave, desde que el usuario entra hasta que termina, aplicando la guía de estilos y en formato web responsivo. Uizard Autodesigner genera diseños desde un prompt; se comparan ambos resultados por escrito."
+    },
+    {
+      "id": "lab-09",
+      "type": "conocimiento",
+      "date": "2026-03-13T00:00:00.000Z",
+      "source": "Laboratorio 8 (UCV · IHC 2-2025)",
+      "tags": [
+        "usabilidad",
+        "nielsen",
+        "heuristicas",
+        "evaluacion"
+      ],
+      "text": "Evalúo usabilidad con indagaciones (cuestionarios, entrevistas, encuestas), técnicas (evaluación heurística de Nielsen, recorridos cognitivos, mapas de calor) y pruebas (pensamiento en voz alta, laboratorio de usabilidad, aceptación). En la heurística, otros evaluadores revisan el prototipo con un formulario y con su feedback armo la lista de cambios."
+    },
+    {
+      "id": "algo-01",
+      "type": "experiencia",
+      "date": "2026-03-18T00:00:00.000Z",
+      "source": "README del portafolio AlgoLearn",
+      "tags": [
+        "algolearn",
+        "gamificacion",
+        "proyecto"
+      ],
+      "text": "Con mi equipo (Grupo #4, UCV) desarrollé AlgoLearn: gamificación del pensamiento computacional para estudiantes novatos. Lo llevamos por todo PDCC-IHC: encuesta a novatos de la UCV, análisis de SoloLearn y Fragata, User Personas (Eduardo y Sebastián), propuesta de valor de usabilidad, requerimientos RF-01 a RF-08 e historias de usuario con criterios de aceptación."
+    },
+    {
+      "id": "algo-02",
+      "type": "experiencia",
+      "date": "2026-03-18T00:00:00.000Z",
+      "source": "README del portafolio AlgoLearn",
+      "tags": [
+        "algolearn",
+        "sus",
+        "metricas",
+        "usabilidad"
+      ],
+      "text": "La evaluación de usabilidad de AlgoLearn dio SUS 86.5/100 (grado A+), SEQ promedio 4.6/5 y 95 % de éxito en tareas. Con la matriz de severidad armamos un plan de ajustes que implementamos en Figma para la entrega final."
+    },
+    {
+      "id": "algo-03",
+      "type": "experiencia",
+      "date": "2026-02-22T00:00:00.000Z",
+      "source": "README del portafolio AlgoLearn",
+      "tags": [
+        "algolearn",
+        "marca",
+        "wcag",
+        "tipografia"
+      ],
+      "text": "Para AlgoLearn diseñé la identidad con 4 variantes de logo (incluida una negativa para modo oscuro y terminal), paleta semántica en HEX/RGB verificada con WCAG 2.1 AA/AAA, tipografías Plus Jakarta Sans y JetBrains Mono, y estados de componentes con respuesta en menos de 100 ms."
+    },
+    {
+      "id": "algo-04",
+      "type": "experiencia",
+      "date": "2026-02-01T00:00:00.000Z",
+      "source": "README del portafolio AlgoLearn",
+      "tags": [
+        "algolearn",
+        "casos de uso",
+        "offline"
+      ],
+      "text": "El diagrama de casos de uso de AlgoLearn quedó en 5 paquetes: Onboarding, Núcleo de Aprendizaje, Persistencia Offline, Comunidad y Gestión Docente, con especificaciones actor-sistema, flujos alternos y de excepción."
+    },
+    {
+      "id": "crit-01",
+      "type": "criterio",
+      "date": "2026-03-08T00:00:00.000Z",
+      "source": "README del portafolio AlgoLearn",
+      "tags": [
+        "figma",
+        "uizard",
+        "decision"
+      ],
+      "text": "Elegimos Figma como fuente de verdad del producto frente a Uizard después de compararlos en 8 factores: la IA acelera la primera idea, pero el control fino del diseño y la colaboración pesan más en la entrega."
+    }
+  ],
+  "skills": [
+    {
+      "id": "s1",
+      "name": "Python",
+      "kind": "dura",
+      "level": 5,
+      "target": 5
+    },
+    {
+      "id": "s2",
+      "name": "JavaScript / Node.js",
+      "kind": "dura",
+      "level": 5,
+      "target": 5
+    },
+    {
+      "id": "s3",
+      "name": "Arquitectura de software",
+      "kind": "dura",
+      "level": 4,
+      "target": 5
+    },
+    {
+      "id": "s4",
+      "name": "Cloud AWS / GCP",
+      "kind": "dura",
+      "level": 3,
+      "target": 5
+    },
+    {
+      "id": "s5",
+      "name": "Odoo / ERP",
+      "kind": "dura",
+      "level": 4,
+      "target": 5
+    },
+    {
+      "id": "s6",
+      "name": "PostgreSQL",
+      "kind": "dura",
+      "level": 5,
+      "target": 5
+    },
+    {
+      "id": "s7",
+      "name": "Comunicación ejecutiva",
+      "kind": "blanda",
+      "level": 2,
+      "target": 4
+    },
+    {
+      "id": "s8",
+      "name": "Pitch a inversionistas",
+      "kind": "blanda",
+      "level": 2,
+      "target": 4
+    },
+    {
+      "id": "s9",
+      "name": "Negociación",
+      "kind": "blanda",
+      "level": 2,
+      "target": 4
+    },
+    {
+      "id": "s10",
+      "name": "Liderazgo",
+      "kind": "blanda",
+      "level": 3,
+      "target": 4
+    },
+    {
+      "id": "s11",
+      "name": "Resolución de problemas",
+      "kind": "blanda",
+      "level": 4,
+      "target": 5
+    }
+  ],
+  "indicators": [
+    {
+      "id": "i1",
+      "name": "Presentaciones ejecutivas practicadas por semana",
+      "unit": "",
+      "threshold": 1,
+      "direction": "min",
+      "history": []
+    }
+  ],
+  "practice": []
+}

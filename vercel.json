@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/llm.js": { "maxDuration": 60 },
+    "api/tts.js": { "maxDuration": 60 },
+    "api/embed.js": { "maxDuration": 30 },
+    "api/brain.js": { "maxDuration": 30 },
+    "api/connectors.js": { "maxDuration": 30 },
+    "api/auth.js": { "maxDuration": 30 }
+  }
+}

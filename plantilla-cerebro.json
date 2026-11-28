@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Tu nombre",
+    "role": "Tu rol",
+    "area": "Tu área",
+    "style": "directo",
+    "interests": ["inteligencia artificial", "ERP", "logística"]
+  },
+  "memories": [
+    { "type": "conocimiento", "text": "Qué sabes hacer que casi nadie más en tu equipo domina.", "tags": ["tema"] },
+    { "type": "experiencia", "text": "Proyecto o logro que más te enseñó y por qué.", "tags": [] },
+    { "type": "anecdota", "text": "El incendio más grave que apagaste y cómo lo resolviste.", "tags": [] },
+    { "type": "arrepentimiento", "text": "Decisión que no volverías a tomar y qué aprendiste.", "tags": [] },
+    { "type": "criterio", "text": "Qué tiene que pasar para que alguien te interrumpa.", "tags": [] }
+  ],
+  "skills": [
+    { "name": "SQL", "kind": "dura", "level": 3, "target": 4 },
+    { "name": "Negociación", "kind": "blanda", "level": 2, "target": 4 }
+  ],
+  "indicators": [
+    { "name": "Incidentes en producción por semana", "unit": "", "threshold": 2, "direction": "max", "history": [] }
+  ],
+  "practice": []
+}

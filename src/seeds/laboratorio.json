@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Jonathan Torres",
+    "role": "Líder técnico y diseñador UX",
+    "area": "Ingeniería & Producto",
+    "style": "mentor",
+    "interests": ["UX research", "design system", "accessibility", "AI agents"]
+  },
+  "memories": [
+    { "id": "lab-01", "type": "conocimiento", "date": "2025-11-14T00:00:00.000Z", "source": "Laboratorio 1 (UCV · IHC 2-2025)", "tags": ["pdcc-ihc", "metodologia"],
+      "text": "Diseño con PDCC-IHC: un método ágil, iterativo e incremental de diseño de interfaces centrado en la usabilidad y el usuario. Etapas: Empatizar, Definir, Idear y Analizar, Diseñar, Prototipar y Entregar, con evaluación de usabilidad en cada una y varios ciclos hasta el producto final." },
+    { "id": "lab-02", "type": "conocimiento", "date": "2025-11-14T00:00:00.000Z", "source": "Laboratorio 1 (UCV · IHC 2-2025)", "tags": ["empatia", "encuestas", "investigacion"],
+      "text": "En la fase de empatía observo al cliente en su contexto (qué hace, cómo y para qué) e indago con encuestas, cuestionarios y entrevistas de 10 a 20 preguntas. Qué quiere revela lo que necesita; cómo lo quiere valida la factibilidad técnica; para qué lo quiere muestra sus objetivos. Los resultados se miden con estadística y gráficos." },
+    { "id": "lab-03", "type": "conocimiento", "date": "2025-11-21T00:00:00.000Z", "source": "Laboratorio 2 (UCV · IHC 2-2025)", "tags": ["analisis", "competencia", "requerimientos"],
+      "text": "Análisis de sistemas existentes: reviso al menos dos sistemas similares (o con soluciones parecidas si no hay iguales), tomo lo que los hace claros y cómodos, propongo mejoras a lo que falla y detecto funcionalidades ausentes. Con eso y la encuesta armo el mapa de empatía (necesidades, frustraciones, motivaciones) y los requerimientos funcionales por perfil de usuario." },
+    { "id": "lab-04", "type": "conocimiento", "date": "2025-11-28T00:00:00.000Z", "source": "Laboratorio 3 (UCV · IHC 2-2025)", "tags": ["casos de uso", "dcu", "mod", "modelado"],
+      "text": "Modelo casos de uso con actores, casos en infinitivo, asociación, «include» (obligatorio: para hacer A hay que hacer B) y «extend» (opcional: B extiende a A). El Modelo de Objetos del Dominio usa asociación, agregación (rombo vacío), composición (rombo lleno, inseparable), herencia, asociación ternaria y cardinalidades (1..*, 0..*, n..m). Herramienta: draw.io." },
+    { "id": "lab-05", "type": "conocimiento", "date": "2026-01-29T00:00:00.000Z", "source": "Laboratorio 4 (UCV · IHC 2-2025)", "tags": ["arquitectura de informacion", "mapa de contenido", "taxonomia"],
+      "text": "Arquitectura de información con mapas de contenido: interfaces con atributos, acciones del actor, formularios de entrada, acciones del sistema, decisiones con condición y respuestas del sistema. Un buen mapa tiene claridad para todo el equipo, jerarquía entre categorías y modularidad para crecer." },
+    { "id": "lab-06", "type": "conocimiento", "date": "2026-02-05T00:00:00.000Z", "source": "Laboratorio 5 (UCV · IHC 2-2025)", "tags": ["prototipo", "balsamiq", "baja fidelidad"],
+      "text": "El prototipo horizontal (baja fidelidad, Balsamiq) cubre muchas funcionalidades con poca profundidad para validar cómo se integran los módulos. Se construye a partir del mapa de contenido." },
+    { "id": "lab-07", "type": "conocimiento", "date": "2026-02-20T00:00:00.000Z", "source": "Laboratorio 6 (UCV · IHC 2-2025)", "tags": ["guia de estilos", "marca", "design system", "wcag"],
+      "text": "Una guía de estilos define logotipo (horizontal, vertical, positivo y negativo), paleta con valores HEX, contraste, tipografías y tamaños (títulos, párrafos, enlaces) y estilos de interacción (menú, botones, formularios, iconografía). Debe ser usable, educativa y actualizada." },
+    { "id": "lab-08", "type": "conocimiento", "date": "2026-02-27T00:00:00.000Z", "source": "Laboratorio 7 (UCV · IHC 2-2025)", "tags": ["prototipo vertical", "figma", "uizard", "alta fidelidad"],
+      "text": "El prototipo vertical (alta fidelidad, Figma) desarrolla completa una funcionalidad clave, desde que el usuario entra hasta que termina, aplicando la guía de estilos y en formato web responsivo. Uizard Autodesigner genera diseños desde un prompt; se comparan ambos resultados por escrito." },
+    { "id": "lab-09", "type": "conocimiento", "date": "2026-03-13T00:00:00.000Z", "source": "Laboratorio 8 (UCV · IHC 2-2025)", "tags": ["usabilidad", "nielsen", "heuristicas", "evaluacion"],
+      "text": "Evalúo usabilidad con indagaciones (cuestionarios, entrevistas, encuestas), técnicas (evaluación heurística de Nielsen, recorridos cognitivos, mapas de calor) y pruebas (pensamiento en voz alta, laboratorio de usabilidad, aceptación). En la heurística, otros evaluadores revisan el prototipo con un formulario y con su feedback armo la lista de cambios." },
+    { "id": "algo-01", "type": "experiencia", "date": "2026-03-18T00:00:00.000Z", "source": "README del portafolio AlgoLearn", "tags": ["algolearn", "gamificacion", "proyecto"],
+      "text": "Con mi equipo (Grupo #4, UCV) desarrollé AlgoLearn: gamificación del pensamiento computacional para estudiantes novatos. Lo llevamos por todo PDCC-IHC: encuesta a novatos de la UCV, análisis de SoloLearn y Fragata, User Personas (Eduardo y Sebastián), propuesta de valor de usabilidad, requerimientos RF-01 a RF-08 e historias de usuario con criterios de aceptación." },
+    { "id": "algo-02", "type": "experiencia", "date": "2026-03-18T00:00:00.000Z", "source": "README del portafolio AlgoLearn", "tags": ["algolearn", "sus", "metricas", "usabilidad"],
+      "text": "La evaluación de usabilidad de AlgoLearn dio SUS 86.5/100 (grado A+), SEQ promedio 4.6/5 y 95 % de éxito en tareas. Con la matriz de severidad armamos un plan de ajustes que implementamos en Figma para la entrega final." },
+    { "id": "algo-03", "type": "experiencia", "date": "2026-02-22T00:00:00.000Z", "source": "README del portafolio AlgoLearn", "tags": ["algolearn", "marca", "wcag", "tipografia"],
+      "text": "Para AlgoLearn diseñé la identidad con 4 variantes de logo (incluida una negativa para modo oscuro y terminal), paleta semántica en HEX/RGB verificada con WCAG 2.1 AA/AAA, tipografías Plus Jakarta Sans y JetBrains Mono, y estados de componentes con respuesta en menos de 100 ms." },
+    { "id": "algo-04", "type": "experiencia", "date": "2026-02-01T00:00:00.000Z", "source": "README del portafolio AlgoLearn", "tags": ["algolearn", "casos de uso", "offline"],
+      "text": "El diagrama de casos de uso de AlgoLearn quedó en 5 paquetes: Onboarding, Núcleo de Aprendizaje, Persistencia Offline, Comunidad y Gestión Docente, con especificaciones actor-sistema, flujos alternos y de excepción." },
+    { "id": "crit-01", "type": "criterio", "date": "2026-03-08T00:00:00.000Z", "source": "README del portafolio AlgoLearn", "tags": ["figma", "uizard", "decision"],
+      "text": "Elegimos Figma como fuente de verdad del producto frente a Uizard después de compararlos en 8 factores: la IA acelera la primera idea, pero el control fino del diseño y la colaboración pesan más en la entrega." },
+    { "id": "crit-02", "type": "criterio", "date": "2026-03-18T00:00:00.000Z", "source": "Laboratorios 1–8 (UCV · IHC 2-2025)", "tags": ["usuario", "usabilidad", "iteracion"],
+      "text": "No diseño sin escuchar primero al usuario: cada etapa termina con una evaluación de usabilidad y, si los datos lo piden, se itera antes de avanzar." }
+  ],
+  "skills": [
+    { "id": "sk-1", "name": "Investigación de usuarios", "kind": "dura", "level": 4, "target": 5 },
+    { "id": "sk-2", "name": "Casos de uso y MOD", "kind": "dura", "level": 4, "target": 5 },
+    { "id": "sk-3", "name": "Arquitectura de información", "kind": "dura", "level": 3, "target": 4 },
+    { "id": "sk-4", "name": "Prototipado Figma", "kind": "dura", "level": 4, "target": 5 },
+    { "id": "sk-5", "name": "Evaluación de usabilidad", "kind": "dura", "level": 4, "target": 5 },
+    { "id": "sk-6", "name": "Accesibilidad WCAG", "kind": "dura", "level": 3, "target": 5 },
+    { "id": "sk-7", "name": "Comunicación", "kind": "blanda", "level": 3, "target": 5 },
+    { "id": "sk-8", "name": "Liderazgo", "kind": "blanda", "level": 3, "target": 4 },
+    { "id": "sk-9", "name": "Feedback", "kind": "blanda", "level": 3, "target": 4 }
+  ],
+  "indicators": [
+    { "id": "in-1", "name": "SUS del prototipo", "unit": "", "threshold": 80, "direction": "min", "history": [{ "t": "2026-03-18T00:00:00.000Z", "v": 86.5 }] },
+    { "id": "in-2", "name": "SEQ promedio", "unit": "/5", "threshold": 4, "direction": "min", "history": [{ "t": "2026-03-18T00:00:00.000Z", "v": 4.6 }] },
+    { "id": "in-3", "name": "Tasa de éxito en tareas", "unit": "%", "threshold": 90, "direction": "min", "history": [{ "t": "2026-03-18T00:00:00.000Z", "v": 95 }] }
+  ],
+  "practice": []
+}
