@@ -52,6 +52,13 @@ test('authenticate: modo local sin env, token estático y rechazo sin token', as
   const brainWithSupa = await authenticate({ headers: {} }, { SUPABASE_URL: 'https://x.supabase.co', SUPABASE_ANON_KEY: 'anon' }, { requireAuth: true })
   assert.equal(brainWithSupa.ok, false)
   assert.equal(brainWithSupa.status, 401)
+
+  // En Vercel se exige token por defecto; REQUIRE_AUTH=false lo abre explícitamente.
+  const vercel = await authenticate({ headers: {} }, { VERCEL: '1', SUPABASE_URL: 'https://x.supabase.co', SUPABASE_ANON_KEY: 'anon' })
+  assert.equal(vercel.ok, false)
+  assert.equal(vercel.status, 401)
+  const vercelOpen = await authenticate({ headers: {} }, { VERCEL: '1', REQUIRE_AUTH: 'false' })
+  assert.equal(vercelOpen.ok, true)
 })
 
 test('createLlmHandler: GET salud y POST chat con token en servidor', async () => {

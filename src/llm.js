@@ -15,11 +15,20 @@ export function getCfg() {
 }
 export const setCfg = (c) => localStorage.setItem(CFG_KEY, JSON.stringify({ url: String(c.url || '').trim().replace(/\/+$/, ''), token: String(c.token || '').trim() }))
 
-const headers = (cfg) => ({ 'Content-Type': 'application/json', ...(cfg.token ? { Authorization: `Bearer ${cfg.token}` } : {}) })
+// Credencial para /api/*: el código escrito en "Motor IA" o, si no hay, la sesión de la cuenta de Hifa.
+// shortcut: no renueva el access_token vencido (dura ~1 h); al vencer, el usuario vuelve a iniciar sesión.
+export function authToken(cfg = getCfg()) {
+  if (cfg.token) return cfg.token
+  try { return JSON.parse(localStorage.getItem('hifa.session.v1'))?.access_token || '' } catch { return '' }
+}
+export const headers = (cfg = getCfg()) => {
+  const t = authToken(cfg)
+  return { 'Content-Type': 'application/json', ...(t ? { Authorization: `Bearer ${t}` } : {}) }
+}
 
 export async function health(cfg = getCfg()) {
   const endpoint = cfg.url ? `${cfg.url}/health` : '/api/llm'
-  const r = await fetch(endpoint, { signal: AbortSignal.timeout(6000) })
+  const r = await fetch(endpoint, { headers: headers(cfg), signal: AbortSignal.timeout(6000) })
   if (!r.ok) throw new Error(`Motor IA respondió ${r.status}`)
   return r.json()
 }
@@ -36,7 +45,7 @@ export async function chat(messages, cfg = getCfg()) {
   } catch (e) {
     throw new Error(e.name === 'TimeoutError' ? 'ShonnyProxy tardó más de 60 s.' : `No hay conexión con el motor IA${cfg.url ? ` en ${cfg.url}` : ''}.`)
   }
-  if (r.status === 401) throw new Error('Se requiere autorización: configúrala en "Motor IA".')
+  if (r.status === 401) throw new Error('Inicia sesión en tu cuenta de Hifa (o escribe el código de acceso en "Motor IA") para usar la IA.')
   const d = await r.json().catch(() => ({}))
   if (!r.ok) throw new Error(d.error?.message || `Motor IA respondió ${r.status}.`)
   if (d.error) throw new Error(d.error.message || 'Todos los proveedores fallaron.')

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Loader2, Volume2, Square } from 'lucide-react'
 import { splitText, toSpeech } from './tts-text'
+import { headers } from './llm'
 
 export const Card = ({ className = '', children, ...p }) => (
   <div className={`rounded-xl border border-zinc-800 bg-panel ${className}`} {...p}>{children}</div>
@@ -71,7 +72,7 @@ export const loadColor = (l) => (l >= 75 ? '#f43f5e' : l >= 55 ? '#f59e0b' : '#1
 let stopCurrent = () => {}
 
 async function fetchTTS(text, signal) {
-  const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }), signal })
+  const r = await fetch('/api/tts', { method: 'POST', headers: headers(), body: JSON.stringify({ text }), signal })
   if (!r.ok) {
     const j = await r.json().catch(() => null)
     throw Object.assign(new Error(j?.error?.message || `El servidor de voz respondió ${r.status}.`), { code: j?.error?.code })

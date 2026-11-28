@@ -19,7 +19,10 @@ export async function authenticate(req, env = process.env, { fetchImpl = fetch, 
   const supabaseUrl = (env.SUPABASE_URL || '').trim().replace(/\/+$/, '')
   const supabaseAnon = (env.SUPABASE_ANON_KEY || '').trim()
   const staticToken = (env.HIFA_API_TOKEN || '').trim()
-  const strictEnv = String(env.REQUIRE_AUTH || '').toLowerCase() === 'true'
+  // En Vercel se exige token por defecto (si no, /api/tts y /api/llm serían un proxy abierto que gasta créditos).
+  // Solo REQUIRE_AUTH=false lo abre de nuevo.
+  const flag = String(env.REQUIRE_AUTH || '').toLowerCase()
+  const strictEnv = flag === 'true' || (Boolean(env.VERCEL) && flag !== 'false')
   const token = extractBearer(req)
 
   // Sin token en la solicitud:
@@ -32,7 +35,7 @@ export async function authenticate(req, env = process.env, { fetchImpl = fetch, 
     if (!supabaseUrl && !staticToken) {
       return { ok: false, status: 401, code: 'auth_not_configured', message: 'Configura Supabase Auth o HIFA_API_TOKEN en el servidor.' }
     }
-    return { ok: false, status: 401, code: 'unauthorized', message: 'Se requiere Authorization: Bearer <token>.' }
+    return { ok: false, status: 401, code: 'unauthorized', message: 'Inicia sesión en tu cuenta de Hifa (o escribe el código de acceso en "Motor IA") para usar la IA y la voz.' }
   }
 
   if (staticToken && safeEqual(token, staticToken)) {
