@@ -12,6 +12,7 @@ Desarrollado por **ShonnyOS (Jonathan Torres)**.
 
 Hifa captura la memoria de una persona (conocimiento, experiencias, anécdotas, arrepentimientos, criterios y tendencias) y la convierte en un Clon que responde con esa memoria, cita de dónde sale cada dato y dice cuando no lo sabe.
 
+- **App en vivo:** https://hifa-clones.vercel.app
 - **Pitch para la entrega:** [pitch/Hifa-Pitch-Hackathon30X.pdf](pitch/Hifa-Pitch-Hackathon30X.pdf). Para regenerarlo, edita `pitch/pitch.html` e imprímelo a PDF con Chrome.
 - **Guion de 3 minutos:** [PITCH_3MIN.md](PITCH_3MIN.md)
 - **Traspaso al equipo:** [PROMPT_CONTINUAR.md](PROMPT_CONTINUAR.md) y [CLAUDE.md](CLAUDE.md)
