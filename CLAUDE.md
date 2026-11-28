@@ -31,9 +31,10 @@ Para trabajar en la UI, levántala y mírala en el navegador (escritorio 1440 px
 | `src/llm.js` | Cliente de ShonnyProxy (`/v1/chat/completions`, compatible con OpenAI), `persona()` y bloque de memoria con citas `[n]` |
 | `src/tts-text.js` | Limpia texto para voz (quita `[n]` y markdown) y lo divide por frases (máx. 3000 caracteres por pedido) |
 | `server/tts.js` | `POST /api/tts` → SDK `buildsol` (Sol). Valida, limita por cliente (20 pedidos y 8000 caracteres por minuto), reenvía MP3 en streaming, no reintenta |
-| `src/ui.jsx` | Componentes base (`Card`, `Badge`, `Button`, `Field`, `Radar`) y `SpeakButton` (voz en streaming con MediaSource y respaldo) |
+| `server/stt.js` | `POST /api/stt` (audio crudo webm/wav/mp3/m4a/flac, máx. 4 MB) → Sol `transcriptions` en español. Con auth, límite por cliente e `Idempotency-Key`. La transcripción se cobra en USD aparte de la voz |
+| `src/ui.jsx` | Componentes base (`Card`, `Badge`, `Button`, `Field`, `Radar`), `SpeakButton` (voz en streaming con MediaSource y respaldo; `autoPlay` en Conversar) y `MicButton` (nota de voz → `/api/stt`; un toque graba, otro envía, corte a los 3 min) |
 | `src/brand.js` · `src/Logo.jsx` | Marca: nombre, paleta, contraste WCAG calculado, escala tipográfica, isotipo |
-| `src/views/brain/*` | Mi Clon: Home, Ask, Memory, Communication, Monitoring, Trends, Skills, Setup, `ai.jsx` (useAI, AIResult, AISettings) |
+| `src/views/brain/*` | Mi Clon: Home, Ask, Talk (Conversar por voz + checklist de necesidades en `brain.needs`), Memory, Communication, Monitoring, Trends, Skills, Setup, `ai.jsx` (useAI, AIResult, AISettings) |
 | `src/views/*.jsx` | Demo del reto: Onboarding, TalentMap, Agent, Governance, BrandGuide |
 | `src/seeds/` | `shonny.json` (CV + Laboratorio + metas) y `laboratorio.json` |
 

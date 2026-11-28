@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv } from 'vite'
 import { Sol } from 'buildsol'
 import { createTtsHandler } from './server/tts.js'
+import { createSttHandler } from './server/stt.js'
 import { createLlmHandler } from './server/llm.js'
 import { createEmbedHandler } from './server/embed.js'
 import { createBrainStoreHandler } from './server/brain-store.js'
@@ -21,6 +22,7 @@ function hifaApi(env) {
   }
   const auth = (req) => authenticate(req, env)
   const tts = createTtsHandler({ getSol })
+  const stt = createSttHandler({ getSol, auth })
   const llm = createLlmHandler({
     getConfig: () => ({ url: env.SHONNY_PROXY_URL || 'http://localhost:3000', token: env.SHONNY_PROXY_TOKEN || '' }),
     auth,
@@ -48,6 +50,7 @@ function hifaApi(env) {
   // sin return: Vite trataría la función devuelta como hook posterior y el servidor no arrancaría.
   const mount = (server) => {
     server.middlewares.use('/api/tts', tts)
+    server.middlewares.use('/api/stt', stt)
     server.middlewares.use('/api/llm', llm)
     server.middlewares.use('/api/embed', embed)
     server.middlewares.use('/api/brain', brain)

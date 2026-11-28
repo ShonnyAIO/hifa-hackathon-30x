@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Palette, Cpu, ChevronDown, PlayCircle, X, ArrowRight, ArrowLeft, UserPlus, Network, Bot, ShieldCheck,
-  House, MessageCircleQuestion, Presentation, Activity, TrendingUp, Sprout, BookOpen, Ellipsis, Download, Upload, Trash2, Database,
+  House, MessageCircleQuestion, AudioLines, Presentation, Activity, TrendingUp, Sprout, BookOpen, Ellipsis, Download, Upload, Trash2, Database,
 } from 'lucide-react'
 import { MODELS } from './data'
 import Onboarding from './views/Onboarding'
@@ -12,6 +12,7 @@ import BrandGuide from './views/BrandGuide'
 import Setup from './views/brain/Setup'
 import Home from './views/brain/Home'
 import Ask from './views/brain/Ask'
+import Talk from './views/brain/Talk'
 import Memory from './views/brain/Memory'
 import Communication from './views/brain/Communication'
 import Monitoring from './views/brain/Monitoring'
@@ -27,6 +28,7 @@ import { useBrain, useRoute } from './useBrain'
 const MINE = [
   { id: 'inicio', label: 'Inicio', icon: House, C: Home },
   { id: 'preguntar', label: 'Preguntar', icon: MessageCircleQuestion, C: Ask },
+  { id: 'conversar', label: 'Conversar', icon: AudioLines, C: Talk },
   { id: 'comunicar', label: 'Comunicar', icon: Presentation, C: Communication, title: 'Comunicar', sub: 'Convierte lo que quieres decir en un mensaje claro, con tus cifras y sin humo.' },
   { id: 'monitorear', label: 'Monitorear', icon: Activity, C: Monitoring, title: 'Monitorear', sub: 'Tus indicadores y la salud de tu Segundo Cerebro.' },
   { id: 'tendencias', label: 'Tendencias', icon: TrendingUp, C: Trends, title: 'Tendencias', sub: 'Lo que se está moviendo hoy en tus temas.' },

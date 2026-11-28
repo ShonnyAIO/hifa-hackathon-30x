@@ -3,7 +3,7 @@ import { ArrowRight, ArrowLeft, Plus, X, Upload, Sparkles, Check, FolderOpen } f
 import { INTERVIEW, MEMORY_TYPES, EMPTY, uid, validateBrain } from '../../brain'
 import laboratorio from '../../seeds/laboratorio.json'
 import shonny from '../../seeds/shonny.json'
-import { Card, Badge, Button, Field, inputCls } from '../../ui'
+import { Card, Badge, Button, Field, MicButton, inputCls } from '../../ui'
 
 const HARD = ['Python', 'SQL', 'Cloud / AWS', 'ERP / Odoo', 'Análisis de datos', 'IA aplicada']
 const SOFT = ['Comunicación', 'Negociación', 'Liderazgo', 'Delegación', 'Feedback', 'Gestión del tiempo']
@@ -120,10 +120,12 @@ export default function Setup({ onDone, onImport }) {
         {step === 2 && (
           <>
             <p className="text-sm text-zinc-400">Lo que no está en ningún documento: tus anécdotas, aprendizajes duros y cómo mediste tu impacto. Responde las que quieras; puedes agregar más después.</p>
+            <p className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-3 text-sm text-violet-200">¿No tienes CV a mano? Responde cada pregunta con una nota de voz: la transcribimos y la puedes corregir antes de activar tu Clon. El audio no se guarda.</p>
             {INTERVIEW.map((q) => (
               <Field key={q.id} label={MEMORY_TYPES[q.type].label}>
                 <p className="text-sm text-zinc-300">{q.q}</p>
                 <textarea rows={2} className={inputCls} value={answers[q.id] || ''} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })} />
+                <MicButton onText={(t) => setAnswers((a) => ({ ...a, [q.id]: [a[q.id]?.trim(), t].filter(Boolean).join(' ') }))} />
               </Field>
             ))}
           </>

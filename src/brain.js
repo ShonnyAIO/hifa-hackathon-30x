@@ -21,7 +21,9 @@ export const INTERVIEW = [
   { id: 'criterio-1', type: 'criterio', q: '¿Qué tiene que pasar para que alguien te interrumpa o para decidir qué construir?' },
 ]
 
-export const EMPTY = { version: 1, profile: null, memories: [], skills: [], indicators: [], practice: [] }
+export const EMPTY = { version: 1, profile: null, memories: [], skills: [], indicators: [], practice: [], needs: [] }
+
+export const PRIORITIES = ['alta', 'media', 'baja']
 
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
 
@@ -106,7 +108,30 @@ export function validateBrain(raw) {
       history: arr(i.history, 200).map((h) => ({ t: str(h?.t, 30), v: num(h?.v, -1e9, 1e9, 0) })),
     })),
     practice: arr(raw.practice, 1000).filter((x) => x && x.skillId).map((x) => ({ skillId: str(x.skillId, 40), note: str(x.note, 300), date: str(x.date, 30) })),
+    needs: arr(raw.needs, 200).filter((n) => n && str(n.text).trim()).map(cleanNeed),
   }
+}
+
+function cleanNeed(n) {
+  return {
+    id: str(n.id, 40) || uid(), text: str(n.text, 240).trim(), area: str(n.area, 40).trim(),
+    priority: PRIORITIES.includes(n.priority) ? n.priority : 'media', done: n.done === true,
+    date: str(n.date, 30) || new Date().toISOString(), ...(n.source ? { source: str(n.source, 80) } : {}),
+  }
+}
+
+// La IA devuelve las necesidades como JSON; aquí se toma el primer arreglo que aparezca y se limpia.
+export function parseNeeds(text) {
+  const m = String(text || '').match(/\[[\s\S]*\]/)
+  if (!m) return []
+  try { return arr(JSON.parse(m[0]), 10).filter((n) => n && str(n.text).trim()).map(cleanNeed) } catch { return [] }
+}
+
+// Agrega sin duplicar (mismo texto, sin importar mayúsculas ni espacios).
+export function mergeNeeds(current, incoming) {
+  const key = (n) => n.text.toLowerCase().replace(/\s+/g, ' ').trim()
+  const seen = new Set(current.map(key))
+  return [...current, ...incoming.filter((n) => !seen.has(key(n)) && seen.add(key(n)))]
 }
 
 // "max": alerta si el valor supera el umbral (p. ej. incidentes). "min": alerta si cae por debajo (p. ej. NPS).

@@ -34,7 +34,8 @@ Todas las claves viven solo en el servidor: ninguna variable usa el prefijo `VIT
 | Endpoint | Servicio | Variables |
 |---|---|---|
 | `/api/llm` | ShonnyProxy (compatible con OpenAI, multiproveedor) | `SHONNY_PROXY_URL`, `SHONNY_PROXY_TOKEN` |
-| `/api/tts` | Sol · buildsol.ai (SDK `buildsol`, plan Plus) | `SOL_API_KEY` |
+| `/api/tts` | Sol · buildsol.ai: voz del Clon (SDK `buildsol`, plan Plus) | `SOL_API_KEY` |
+| `/api/stt` | Sol: notas de voz a texto para Conversar y la entrevista del registro (se cobra en USD aparte) | `SOL_API_KEY` |
 | `/api/embed` | Embeddings para búsqueda semántica (opcional) | `EMBEDDINGS_API_URL`, `EMBEDDINGS_API_KEY`, `EMBEDDINGS_MODEL` |
 | `/api/auth`, `/api/brain` | Supabase: cuentas y cerebro por usuario (`supabase/schema.sql`) | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` |
 | `/api/connectors` | Slack y Google (opcional) | `SLACK_BOT_TOKEN`, `GOOGLE_ACCESS_TOKEN` |

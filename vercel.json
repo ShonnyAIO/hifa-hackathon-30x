@@ -6,6 +6,7 @@
   "functions": {
     "api/llm.js": { "maxDuration": 60 },
     "api/tts.js": { "maxDuration": 60 },
+    "api/stt.js": { "maxDuration": 60 },
     "api/embed.js": { "maxDuration": 30 },
     "api/brain.js": { "maxDuration": 30 },
     "api/connectors.js": { "maxDuration": 30 },

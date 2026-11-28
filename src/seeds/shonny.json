@@ -459,5 +459,70 @@
       "history": []
     }
   ],
-  "practice": []
+  "practice": [],
+  "needs": [
+    {
+      "id": "nd-01",
+      "text": "Validar cómo se midieron las cifras del CV (80 %, menos de 10 min, más de 100 000 registros)",
+      "area": "Comunicación",
+      "priority": "alta",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    },
+    {
+      "id": "nd-02",
+      "text": "Ensayar el pitch de 3 minutos con el Tour para jueces",
+      "area": "Comunicación",
+      "priority": "alta",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    },
+    {
+      "id": "nd-03",
+      "text": "Probar el flujo de los jueces con el código de acceso en la app publicada",
+      "area": "Producto",
+      "priority": "alta",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    },
+    {
+      "id": "nd-04",
+      "text": "Completar memorias de anécdotas y arrepentimientos",
+      "area": "Memoria",
+      "priority": "media",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    },
+    {
+      "id": "nd-05",
+      "text": "Ajustar los niveles reales de mis habilidades",
+      "area": "Crecer",
+      "priority": "media",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    },
+    {
+      "id": "nd-06",
+      "text": "Rotar o borrar el código de acceso de los jueces al terminar el hackathon",
+      "area": "Seguridad",
+      "priority": "media",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    },
+    {
+      "id": "nd-07",
+      "text": "Compartir el límite de solicitudes entre instancias de Vercel",
+      "area": "Seguridad",
+      "priority": "baja",
+      "done": false,
+      "date": "2026-11-28",
+      "source": "Revisión del proyecto"
+    }
+  ]
 }

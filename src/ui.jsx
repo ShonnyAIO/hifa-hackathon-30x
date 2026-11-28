@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Loader2, Volume2, Square } from 'lucide-react'
+import { Loader2, Volume2, Square, Mic } from 'lucide-react'
 import { splitText, toSpeech } from './tts-text'
 import { headers } from './llm'
 
@@ -154,7 +154,9 @@ function browserVoice(text) {
   return true
 }
 
-export function SpeakButton({ text, label = 'Escuchar', compact = false, disabled = false }) {
+export const stopVoice = () => stopCurrent()
+
+export function SpeakButton({ text, label = 'Escuchar', compact = false, disabled = false, autoPlay = false }) {
   const [st, setSt] = useState('idle') // idle | loading | playing | error
   const [err, setErr] = useState('')
   const ctl = useRef(null)
@@ -183,6 +185,9 @@ export function SpeakButton({ text, label = 'Escuchar', compact = false, disable
     }
   }
 
+  // Solo al montar: en Conversar el Clon habla apenas llega su respuesta.
+  useEffect(() => { if (autoPlay) play() }, [])
+
   const icon = st === 'loading' ? <Loader2 className={compact ? 'size-3.5 animate-spin' : 'size-4 animate-spin'} />
     : st === 'playing' ? <Square className={compact ? 'size-3.5' : 'size-4'} />
     : <Volume2 className={compact ? 'size-3.5' : 'size-4'} />
@@ -192,6 +197,73 @@ export function SpeakButton({ text, label = 'Escuchar', compact = false, disable
       {compact
         ? <button type="button" onClick={play} disabled={disabled} aria-live="polite" className="inline-flex items-center gap-1 text-xs text-violet-300 hover:text-violet-200 disabled:opacity-40">{icon}{text_}</button>
         : <Button type="button" variant="ghost" onClick={play} disabled={disabled} aria-live="polite">{icon}{text_}</Button>}
+      {st === 'error' && <span role="alert" className="text-xs text-amber-200">{err}</span>}
+    </span>
+  )
+}
+
+// Nota de voz → texto con Sol (POST /api/stt). Un toque empieza a grabar y otro envía; se corta sola a los 3 minutos.
+// El audio no se guarda: solo viaja al servidor para transcribirse.
+const MAX_NOTE_MS = 180_000
+
+export async function transcribe(blob) {
+  const type = (blob.type || 'audio/webm').split(';')[0]
+  const r = await fetch('/api/stt', {
+    method: 'POST', body: blob,
+    headers: { ...headers(), 'Content-Type': type, 'Idempotency-Key': `nota-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}` },
+    signal: AbortSignal.timeout(70_000),
+  })
+  const d = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(d.error?.message || `El servidor de voz respondió ${r.status}.`)
+  return d.text || ''
+}
+
+export function MicButton({ onText, label = 'Responder con nota de voz', disabled = false, big = false }) {
+  const [st, setSt] = useState('idle') // idle | recording | sending | error
+  const [err, setErr] = useState('')
+  const rec = useRef(null)
+  useEffect(() => () => rec.current?.cancel(), [])
+
+  const start = async () => {
+    setErr('')
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { setSt('error'); return setErr('Este navegador no permite grabar audio.') }
+    let stream
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }) } catch {
+      setSt('error'); return setErr('Permite el micrófono en tu navegador para grabar.')
+    }
+    stopVoice() // si el Clon estaba hablando, se calla
+    const mr = new MediaRecorder(stream)
+    const parts = []
+    let cancelled = false
+    const timer = setTimeout(() => mr.state === 'recording' && mr.stop(), MAX_NOTE_MS)
+    mr.ondataavailable = (e) => e.data.size && parts.push(e.data)
+    mr.onstop = async () => {
+      clearTimeout(timer)
+      stream.getTracks().forEach((t) => t.stop())
+      if (cancelled) return
+      setSt('sending')
+      try {
+        const text = await transcribe(new Blob(parts, { type: mr.mimeType }))
+        setSt('idle')
+        if (text) onText(text); else { setSt('error'); setErr('No se entendió la nota; intenta de nuevo más cerca del micrófono.') }
+      } catch (e) { setSt('error'); setErr(e.message) }
+    }
+    rec.current = { stop: () => mr.state === 'recording' && mr.stop(), cancel: () => { cancelled = true; if (mr.state === 'recording') mr.stop() } }
+    mr.start()
+    setSt('recording')
+  }
+  const toggle = () => (st === 'recording' ? rec.current?.stop() : st !== 'sending' && start())
+
+  const size = big ? 'size-6' : 'size-4'
+  const text_ = st === 'recording' ? 'Enviar nota' : st === 'sending' ? 'Transcribiendo…' : label
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <button type="button" onClick={toggle} disabled={disabled || st === 'sending'} aria-pressed={st === 'recording'}
+        className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium transition disabled:opacity-40 ${big ? 'px-6 py-3 text-base' : 'px-4 py-2 text-sm'} ${st === 'recording' ? 'bg-rose-500 text-white hover:bg-rose-400' : 'bg-violet-600 text-white hover:bg-violet-500'}`}>
+        {st === 'sending' ? <Loader2 className={`${size} animate-spin`} /> : st === 'recording' ? <Square className={size} /> : <Mic className={size} />}
+        {text_}
+        {st === 'recording' && <span className="size-2 animate-pulse rounded-full bg-white" aria-hidden />}
+      </button>
       {st === 'error' && <span role="alert" className="text-xs text-amber-200">{err}</span>}
     </span>
   )

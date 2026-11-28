@@ -1,6 +1,6 @@
 // Autoverificación: node src/brain.test.js
 import assert from 'node:assert/strict'
-import { search, cosineSimilarity, validateBrain, indicatorStatus, toneWarnings, draftMessage, practicePlan, EMPTY } from './brain.js'
+import { search, cosineSimilarity, validateBrain, indicatorStatus, toneWarnings, draftMessage, practicePlan, EMPTY, parseNeeds, mergeNeeds } from './brain.js'
 
 const mems = [
   { id: '1', text: 'El webhook de inventario usa idempotency key en Redis', tags: [], embedding: [1, 0, 0] },
@@ -44,4 +44,16 @@ assert.equal(toneWarnings('Es una tecnología revolucionaria, necesito presupues
 assert.equal(toneWarnings('Redujimos la conciliación a 10 minutos.').length, 0)
 assert.match(draftMessage({ audience: 'Dirección', goal: 'Informar un retraso', raw: 'se atrasó', style: 'ejecutivo', name: 'Ana' }), /^Equipo de Dirección:[\s\S]*Nueva fecha y plan[\s\S]*Ana$/)
 assert.equal(practicePlan({ name: 'Negociación', kind: 'blanda' }).length, 3)
+const bn = validateBrain({ needs: [{ text: ' Validar cifras ', priority: 'urgente', done: true }, { text: '' }] })
+assert.equal(bn.needs.length, 1)
+assert.equal(bn.needs[0].text, 'Validar cifras')
+assert.equal(bn.needs[0].priority, 'media')
+assert.equal(bn.needs[0].done, true)
+assert.deepEqual(validateBrain({}).needs, [])
+const parsed = parseNeeds('Claro:\n[{"text":"Ensayar el pitch","area":"Comunicación","priority":"alta"},{"text":""}]')
+assert.equal(parsed.length, 1)
+assert.equal(parsed[0].priority, 'alta')
+assert.deepEqual(parseNeeds('sin json'), [])
+assert.deepEqual(parseNeeds('[roto'), [])
+assert.equal(mergeNeeds(bn.needs, parseNeeds('[{"text":"validar  CIFRAS"},{"text":"Nueva"},{"text":"nueva"}]')).length, 2)
 console.log('brain.js OK')
