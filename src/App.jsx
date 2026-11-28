@@ -10,6 +10,7 @@ import Agent from './views/Agent'
 import Governance from './views/Governance'
 import BrandGuide from './views/BrandGuide'
 import Setup from './views/brain/Setup'
+import Welcome from './views/brain/Welcome'
 import Home from './views/brain/Home'
 import Ask from './views/brain/Ask'
 import Talk from './views/brain/Talk'
@@ -158,6 +159,8 @@ export default function App() {
   let view
   if (route === 'marca') view = <BrandGuide />
   else if (isDemo && demoViews[route]) view = <><DemoBar model={model} setModel={setModel} startTour={() => setTour(0)} />{demoViews[route]}</>
+  // Sin Supabase (modo local) se crea el Clon sin cuenta; con Supabase, primero cuenta o demo.
+  else if (!b.brain.profile && account.configured !== false && !account.session) view = <div id="tour-mybrain"><Welcome account={account} go={go} onExample={b.setBrain} /></div>
   else if (!b.brain.profile) view = <div id="tour-mybrain"><Setup onDone={b.setBrain} onImport={b.importFile} /></div>
   else {
     const page = mine || MINE[0]

@@ -16,7 +16,7 @@ function loadSession() {
 // Hook de sesión + sincronización automática del cerebro con /api/brain (Supabase).
 export function useAccount(brain, setBrain) {
   const [session, setSession] = useState(loadSession)
-  const [configured, setConfigured] = useState(false)
+  const [configured, setConfigured] = useState(null) // null = consultando; false = sin Supabase (modo local)
   const [syncState, setSyncState] = useState('idle') // idle | loading | saving | synced | error
   const [syncError, setSyncError] = useState('')
   const skipNextSave = useRef(false)
@@ -116,9 +116,9 @@ export function useAccount(brain, setBrain) {
   return { session, configured, syncState, syncError, saveSession, pullOrPush, logout }
 }
 
-export function AccountPanel({ account, compact = false }) {
-  const [open, setOpen] = useState(false)
-  const [mode, setMode] = useState('signin') // signin | signup
+// Formulario de cuenta: lo usan el modal de la barra lateral y la pantalla de bienvenida.
+export function AuthForm({ account, initialMode = 'signin', onDone = () => {} }) {
+  const [mode, setMode] = useState(initialMode) // signin | signup
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
@@ -144,7 +144,7 @@ export function AccountPanel({ account, compact = false }) {
         return
       }
       account.saveSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user })
-      setOpen(false)
+      onDone()
       setPassword('')
     } catch {
       setError('No hay conexión con el servidor de autenticación.')
@@ -153,6 +153,43 @@ export function AccountPanel({ account, compact = false }) {
     }
   }
 
+  return (
+    <div>
+      {account.configured === false && (
+        <p className="mt-4 flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-200">
+          <AlertTriangle className="size-4 shrink-0" />Supabase Auth no está configurado en el servidor. Puedes seguir usando Hifa en modo local.
+        </p>
+      )}
+
+      <div className="mt-4 grid grid-cols-2 gap-1 rounded-lg bg-ink p-1 text-sm" role="tablist">
+        <button type="button" role="tab" aria-selected={mode === 'signin'} onClick={() => { setMode('signin'); setError(''); setNotice('') }}
+          className={`min-h-9 rounded-md font-medium transition ${mode === 'signin' ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}>Iniciar sesión</button>
+        <button type="button" role="tab" aria-selected={mode === 'signup'} onClick={() => { setMode('signup'); setError(''); setNotice('') }}
+          className={`min-h-9 rounded-md font-medium transition ${mode === 'signup' ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}>Crear cuenta</button>
+      </div>
+
+      <form onSubmit={submit} className="mt-4 space-y-4">
+        <Field label="Correo electrónico">
+          <input type="email" required autoComplete="email" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" autoFocus />
+        </Field>
+        <Field label="Contraseña (mínimo 6 caracteres)">
+          <input type="password" required minLength={6} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••" />
+        </Field>
+
+        {error && <p role="alert" className="flex gap-2 rounded-lg border border-rose-500/30 bg-rose-500/5 p-2.5 text-xs text-rose-200"><AlertTriangle className="size-4 shrink-0" />{error}</p>}
+        {notice && <p role="status" className="flex gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 text-xs text-emerald-200"><Check className="size-4 shrink-0" />{notice}</p>}
+
+        <Button type="submit" disabled={busy || !account.configured} className="w-full">
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
+          {mode === 'signin' ? 'Entrar y sincronizar' : 'Crear cuenta'}
+        </Button>
+      </form>
+    </div>
+  )
+}
+
+export function AccountPanel({ account, compact = false }) {
+  const [open, setOpen] = useState(false)
   const syncLabel = {
     idle: 'Nube lista',
     loading: 'Cargando nube…',
@@ -192,7 +229,7 @@ export function AccountPanel({ account, compact = false }) {
 
   return (
     <>
-      <button onClick={() => { setOpen(true); setError(''); setNotice('') }}
+      <button onClick={() => setOpen(true)}
         className={`flex min-h-10 items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-medium text-emerald-200 transition hover:bg-emerald-500/20 ${compact ? '' : 'w-full'}`}>
         <LogIn className="size-3.5" />{compact ? 'Entrar' : 'Iniciar sesión (nube)'}
       </button>
@@ -209,35 +246,7 @@ export function AccountPanel({ account, compact = false }) {
               <button onClick={() => setOpen(false)} aria-label="Cerrar" className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"><X className="size-4" /></button>
             </div>
 
-            {!account.configured && (
-              <p className="mt-4 flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-200">
-                <AlertTriangle className="size-4 shrink-0" />Supabase Auth no está configurado en el servidor. Puedes seguir usando Hifa en modo local.
-              </p>
-            )}
-
-            <div className="mt-4 grid grid-cols-2 gap-1 rounded-lg bg-ink p-1 text-sm" role="tablist">
-              <button type="button" role="tab" aria-selected={mode === 'signin'} onClick={() => { setMode('signin'); setError(''); setNotice('') }}
-                className={`min-h-9 rounded-md font-medium transition ${mode === 'signin' ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}>Iniciar sesión</button>
-              <button type="button" role="tab" aria-selected={mode === 'signup'} onClick={() => { setMode('signup'); setError(''); setNotice('') }}
-                className={`min-h-9 rounded-md font-medium transition ${mode === 'signup' ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:text-zinc-200'}`}>Crear cuenta</button>
-            </div>
-
-            <form onSubmit={submit} className="mt-4 space-y-4">
-              <Field label="Correo electrónico">
-                <input type="email" required autoComplete="email" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" autoFocus />
-              </Field>
-              <Field label="Contraseña (mínimo 6 caracteres)">
-                <input type="password" required minLength={6} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••" />
-              </Field>
-
-              {error && <p role="alert" className="flex gap-2 rounded-lg border border-rose-500/30 bg-rose-500/5 p-2.5 text-xs text-rose-200"><AlertTriangle className="size-4 shrink-0" />{error}</p>}
-              {notice && <p role="status" className="flex gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 text-xs text-emerald-200"><Check className="size-4 shrink-0" />{notice}</p>}
-
-              <Button type="submit" disabled={busy || !account.configured} className="w-full">
-                {busy ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
-                {mode === 'signin' ? 'Entrar y sincronizar' : 'Crear cuenta'}
-              </Button>
-            </form>
+            <AuthForm account={account} onDone={() => setOpen(false)} />
           </div>
         </div>,
         document.body
