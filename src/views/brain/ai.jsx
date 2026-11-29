@@ -64,8 +64,8 @@ export function AISettings({ up = false }) {
       {open && (
         <form onSubmit={save} className={`rise absolute z-40 w-80 ${up ? 'bottom-full left-0 mb-2' : 'right-0 mt-2'}`}>
           <div className="space-y-3 rounded-lg border border-zinc-800 bg-panel p-4 shadow-2xl">
-          <Field label="Código de acceso (si no iniciaste sesión)"><input type="password" autoComplete="off" className={inputCls} value={cfg.token} onChange={(e) => setLocal({ ...cfg, token: e.target.value })} placeholder="hifa-30x-…" /></Field>
-          <p className="text-xs text-zinc-400">Las consultas salen desde nuestro servidor; ninguna credencial queda en tu navegador.</p>
+          <Field label="Código de acceso"><input type="password" autoComplete="off" className={inputCls} value={cfg.token} onChange={(e) => setLocal({ ...cfg, token: e.target.value })} placeholder="hifa-30x-…" /></Field>
+          <p className="text-xs text-zinc-400">Solo si no iniciaste sesión. Las consultas salen desde nuestro servidor.</p>
           <div className="flex gap-2">
             <Button type="submit" className="flex-1">{st === 'checking' ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}Guardar y probar</Button>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cerrar</Button>

@@ -1,47 +1,78 @@
 # Hifa · Guion de pitch de 3 minutos (Hackathon 30X)
 
-Guía cronometrada para presentar **Hifa** usando el **Tour para jueces** (Demo → Mi Clon → Marca), con preguntas ya probadas en vivo contra ShonnyProxy.
+Material:
+- [pitch/Hifa-Pitch-Hackathon30X.pdf](pitch/Hifa-Pitch-Hackathon30X.pdf): 8 diapositivas, más un anexo de fuentes.
+- [pitch/Hifa-Demo.mp4](pitch/Hifa-Demo.mp4): video de 89 s, narrado con la voz de Sol.
 
-## Checklist 5 minutos antes de subir
-1. Verificar ShonnyProxy activo: `curl http://localhost:3000/health` (debe responder `HEALTHY`).
-2. App abierta en `http://localhost:5173/#/demo/onboarding` (mismo puerto `5173` para mantener `localStorage`).
-3. En otra pestaña o previamente cargado: **Mi Clon** con «Cargar mi cerebro (CV + Laboratorio)» ya pulsado.
-4. Probar 1 clic en `<SpeakButton>` para confirmar audio del proyector/equipo (`/api/tts` responde `200 audio/mpeg` en ~1.8 s).
+Cada diapositiva dice qué criterio de evaluación cubre:
 
----
+| Criterio | Peso | Diapositivas |
+|---|---|---|
+| Impacto en el reto | 30 % | 2, 3, 7 |
+| Innovación | 20 % | 5 |
+| Viabilidad técnica | 20 % | 4 (video), 5 |
+| Viabilidad de implementación | 20 % | 6 |
+| Presentación | 10 % | todo el guion |
 
-## Estructura cronometrada (3:00 min)
+**Confidencialidad:** el video usa a **Valentina Ríos, de «Distribuidora Nova»**, una persona y una empresa ficticias. Su correo y su teléfono son de ejemplo (`example.com`, `+58 412 000 0000`), y en pantalla siempre se ve el sello «Demo con datos ficticios». No aparece ningún CV ni dato real.
 
-### 0:00 – 0:25 · El problema (sin pantalla compleja)
-> «En las empresas el conocimiento crítico no vive en documentos: vive en la cabeza de las personas. Cuando alguien sale, cambia de rol o se satura de interrupciones, el equipo se frena. **Hifa** es nuestro prototipo de Clones Cognitivos sobre un Segundo Cerebro —no oficial, creado por el equipo ShonnyOS para el reto de Mycelium en el Hackathon 30X— para que cada persona trabaje en conjunto con su propio clon.»
+## Checklist 5 minutos antes
 
-### 0:25 – 1:25 · Demo del reto con el Tour para jueces (pasos 1 a 4)
-Pulsar **Tour para jueces** en la barra lateral:
-1. **Onboarding del Clon (15 s):** muestra estilo, autonomía (producción bloqueada a aprobación humana) y la entrevista de memoria tácita. Pulsa **Continuar a fuentes** (ya visible arriba sin scroll).
-2. **Mapa de talento y memoria (15 s):** haz clic en **Clon de Mateo** (las demás líneas se atenúan) y luego en el filtro **Riesgo de bus factor**. «Detectamos 2 silos críticos y el clon responde sin interrumpir a Mateo.»
-3. **Agente gestor (10 s):** menciona los 3 casos: escudo anti-interrupciones, delegación por habilidades blandas y reporte ejecutivo.
-4. **Gobernanza (10 s):** «Cada área ve solo lo que debe; credenciales y salarios nunca salen de su dueño.»
+1. Abre el PDF en pantalla completa y deja el video listo en otra pestaña, con el sonido probado.
+2. Ten abierta https://hifa-clones.vercel.app por si un jurado pide verla en vivo. El código de acceso está en `mycelium/codigo-jueces.local`.
+3. Cronómetro visible: el video ocupa 1:29 de los 3:00.
 
-### 1:25 – 2:35 · Mi Clon en vivo con datos reales (paso 5 del Tour)
-Avanza al paso 5 (**Inicio** de Mi Clon) y pasa a **Preguntar**:
-- **Truco de ritmo:** ShonnyProxy tarda entre **3.5 s y 15 s** según proveedor. Lanza la pregunta primero y, mientras responde, explica en voz alta: *«Esto consulta mi memoria real en JSON, cita la fuente `[n]`, y si algo no existe en mi memoria no lo inventa.»*
-- Cuando llegue la respuesta, pulsa **Escuchar** (`SpeakButton`) 4–5 segundos para mostrar la voz en streaming (~1.8 s) y pasa brevemente por **Comunicar** («quita el humo y deja `[dato]` si falta evidencia»).
+## Guion cronometrado (3:00)
 
-### 2:35 – 3:00 · Marca Hifa y cierre (paso 6 del Tour)
-Avanza a **Marca** (`#/marca`):
-> «Construimos Hifa con identidad propia, accesibilidad WCAG AA verificada, motor IA agnóstico y separación estricta entre demo y producto real. Hifa no reemplaza a las personas: protege su foco y multiplica su criterio.»
+### 0:00 – 0:10 · Diapositiva 1, portada
+> «Somos el equipo ShonnyOS. Hifa hace que tu conocimiento trabaje aunque tú no estés.»
 
----
+### 0:10 – 0:30 · Diapositiva 2, el problema con cifras
+> «Cada persona pierde 5,3 horas por semana esperando información o rehaciendo lo que otro ya sabe, y el 42 % del conocimiento de una empresa lo tiene una sola persona. Cada interrupción le cuesta al experto unos 23 minutos para retomar lo que hacía. Las fuentes están al pie.»
 
-## Preguntas probadas en vivo (ShonnyProxy)
+### 0:30 – 0:42 · Diapositiva 3, la solución
+> «Hifa captura lo que sabe una persona, aunque no esté escrito en ningún documento, y lo convierte en un Clon que responde por ella, con sus cifras y citando de dónde sale cada dato.»
 
-Probadas el 28 nov 2026 con el cerebro actual de Jonathan (28 memorias, Gemini vía ShonnyProxy):
+### 0:42 – 2:11 · Diapositiva 4, video (89 s)
+Pon el video y **no hables encima**: ya viene narrado. Muestra:
+- la bienvenida, con cuenta obligatoria;
+- el CV convertido en borrador, quitando antes correos, teléfonos y enlaces;
+- la entrevista, que solo pregunta lo que falta;
+- Preguntar, con citas;
+- Conversar por voz, con el checklist automático;
+- la confidencialidad.
 
-| Orden sugerido | Pregunta | Tiempo medido | Qué demuestra ante jueces |
-| --- | --- | --- | --- |
-| **1 (Principal — más rápida)** | `¿Cómo explico mi impacto a un directivo sin exagerar?` | **3.76 s** | Responde con tono ejecutivo, cita `[1]` y `[2]`, trae la cifra del 80 % en Canguro C.A. y refuerza «sin vender humo». |
-| **2 (Respaldo — métricas)** | `¿Qué proyecto mío tuvo el resultado más medible?` | **15.55 s** | Cita AlgoLearn (SUS 86.5/100, SEQ 4.6/5, 95 % éxito) `[3][5]` y conciliación bancaria en < 10 min en Canguro C.A. |
-| **3 (Respaldo — criterio)** | `¿Qué criterio uso para decidir qué construir?` | **13.43 s** | Cita criterios personales `[3][4]` sobre innovación, arquitectura de software y cifras defendibles. |
+### 2:11 – 2:25 · Diapositiva 5, innovación y viabilidad técnica
+> «No es un chat genérico: no inventa, cita la fuente y guarda lo que no está en los documentos. Y ya funciona en línea: el borrador sale en 3,4 segundos, la voz en 1,8, y hay 20 pruebas automáticas.»
 
-## Plan B si falla el Wi‑Fi o el proxy
-Si ShonnyProxy no responde, **Preguntar** cae automáticamente a búsqueda léxica local mostrando las memorias exactas con su fuente, sin romper la demo. Simplemente di: *«Incluso sin conexión al proveedor de IA, la memoria sigue viva y consultable en local.»*
+### 2:25 – 2:43 · Diapositiva 6, confidencialidad y adopción
+> «La información de la empresa no tiene que salir de la empresa. Las claves viven en el servidor, y cada empresa puede usar su propio modelo o uno local en su red, sin cambiar el código. Lo siguiente, antes de un piloto, es cifrar el cerebro con una clave que solo tenga la persona.»
+
+### 2:43 – 3:00 · Diapositivas 7 y 8, impacto y pedido
+> «Con 50 personas, solo buscar información cuesta unos 100 mil dólares al año. Donde hay un buscador interno, ese tiempo baja tres cuartas partes; si Hifa logra la mitad, son 50 mil. Pedimos un piloto de 30 días con un área de 10 a 20 personas, para medirlo antes y después. Hifa no reemplaza a las personas: protege su foco y conserva su criterio.»
+
+## Si te falta tiempo
+
+- **Diapositiva 5:** di solo la segunda frase. El video ya mostró la innovación.
+- **Video:** si hace falta, ponlo a 1,1× (dura unos 81 s). La voz se entiende bien a esa velocidad.
+
+## Preguntas probables del jurado
+
+| Pregunta | Respuesta corta |
+|---|---|
+| ¿De dónde salen las cifras? | Anexo de la diapositiva 9: Panopto 2018, APQC 2021 y Gloria Mark (UC Irvine). El costo por hora y el tamaño del equipo son supuestos que se reemplazan por los de la empresa. |
+| ¿Qué pasa si nos hackean? | Hoy el cerebro se guarda en Supabase con reglas por usuario. Lo siguiente es cifrarlo con una clave que solo tiene la persona, para que un robo de la base no sirva de nada. |
+| ¿Qué modelo de IA usan? | El que elija la empresa: su contrato, uno local (Ollama o vLLM) o nuestro proxy. No dependemos de un proveedor. |
+| ¿Funciona sin internet? | La IA puede correr en la red de la empresa. La voz hoy usa Sol en la nube; existen alternativas locales. |
+
+## Regenerar el material
+
+```bash
+node pitch/demo/record.mjs
+```
+
+```bash
+node pitch/demo/build.mjs
+```
+
+El primer comando graba la app local (`npm run dev` debe estar corriendo) y el segundo monta la narración. El guion y los textos están en `pitch/demo/narration.json`. Si cambias la narración, antes regenera los audios con Sol: `node pitch/demo/voices.mjs`.

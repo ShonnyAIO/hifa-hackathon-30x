@@ -1,0 +1,21 @@
+{
+  "_nota": "Guion del video demo. Persona y empresa ficticias: ningún dato real aparece en pantalla. Cada segmento se narra con Sol y su subtítulo se muestra en la app mientras se graba.",
+  "persona": {
+    "cv": "Valentina Ríos — Coordinadora de Operaciones, Distribuidora Nova (empresa ficticia).\nvalentina.rios@example.com · +58 412 000 0000 · www.example.com/valentina\n\nExperiencia\n2019–2025 · Coordinadora de Operaciones, Distribuidora Nova. Reduje el tiempo de despacho de 48 a 24 horas reorganizando las rutas con un tablero en Power BI. Lideré un equipo de 12 personas en el almacén central. Implementé conteos cíclicos que bajaron las diferencias de inventario del 6 % al 1,5 %.\n2016–2019 · Analista de logística, Comercial Delta (empresa ficticia). Automaticé el reporte semanal de entregas con Excel y SQL.\n\nHabilidades: Power BI, SQL, Excel avanzado, Odoo (inventario), planificación de rutas, liderazgo de equipos, negociación con proveedores.",
+    "arrepentimiento": "No volvería a lanzar un cambio de rutas sin probarlo antes con un solo camión: en 2022 perdimos una semana de entregas por hacerlo de golpe.",
+    "pregunta": "¿Cómo explico a gerencia el impacto del cambio de rutas sin exagerar?",
+    "nota_de_voz": "¿Qué tengo que preparar para la reunión con gerencia del jueves?"
+  },
+  "segments": [
+    { "id": "bienvenida", "caption": "Para crear tu Clon necesitas una cuenta. Para mirar, la demo es libre.", "voice": "Hifa empieza con una regla clara: para crear tu Clon necesitas una cuenta. Si solo quieres mirar, entras a la demo sin registrarte." },
+    { "id": "elegir", "caption": "Tres formas de empezar, sin nada técnico", "voice": "Valentina coordina operaciones en una distribuidora. No tiene que escribir nada técnico: elige el formulario, una nota de voz o su CV." },
+    { "id": "cv", "caption": "Antes de enviar el CV a la IA, quitamos correos, teléfonos y enlaces", "voice": "Pega su CV. Antes de mandarlo al modelo de IA, Hifa quita correos, teléfonos y enlaces." },
+    { "id": "borrador", "caption": "Borrador listo: perfil, habilidades y memorias para revisar", "voice": "En segundos arma el borrador: su perfil, sus habilidades y sus logros con las cifras tal cual. Ella lo revisa y corrige." },
+    { "id": "entrevista", "caption": "La entrevista solo pregunta lo que el CV no dice", "voice": "La entrevista solo pregunta lo que el CV no dice: anécdotas, errores que no repetiría y sus criterios." },
+    { "id": "inicio", "caption": "Su Segundo Cerebro, activo", "voice": "Y su Segundo Cerebro queda activo." },
+    { "id": "preguntar", "caption": "Responde como ella, cita la memoria y no inventa", "voice": "Cuando alguien le pregunta, su Clon responde como ella, con sus cifras, y cita de qué memoria sale cada dato. Si no lo sabe, lo dice." },
+    { "id": "conversar", "caption": "Conversar: nota de voz, respuesta y checklist automático", "voice": "También puede hablarle. Sol transcribe la nota, el Clon responde y anota lo que falta en un checklist que se guarda en su cerebro." },
+    { "id": "confidencial", "caption": "Claves en el servidor · sin proveedores expuestos · tu propio modelo", "voice": "Las claves viven en el servidor y la interfaz no expone proveedores. Cada empresa puede usar su propio modelo, o uno local." },
+    { "id": "cierre", "caption": "Hifa · tu conocimiento trabaja aunque tú no estés", "voice": "Hifa. Tu conocimiento trabaja, aunque tú no estés." }
+  ]
+}

@@ -27,7 +27,7 @@ export default function Welcome({ account, go, onExample }) {
           <p className="mt-1 text-sm text-zinc-400">Sin registrarte. Los datos son de ejemplo y nada de lo que hagas se guarda en una cuenta.</p>
           <div className="mt-5 space-y-3">
             <Button variant="ghost" className="w-full" onClick={() => go('demo/onboarding')}><PlayCircle className="size-4" />Recorrer la demo del reto</Button>
-            <Button variant="ghost" className="w-full" onClick={() => onExample(validateBrain(shonny))}>Explorar el Clon de ejemplo (Jonathan)</Button>
+            <Button variant="ghost" className="w-full" onClick={() => onExample(validateBrain(shonny))}>Explorar un Clon de ejemplo</Button>
           </div>
           <p className="mt-auto flex gap-2 pt-6 text-xs text-zinc-400"><ShieldCheck className="size-4 shrink-0 text-zinc-400" />Para usar la IA y la voz en la demo, inicia sesión o escribe el código de acceso en «Motor IA».</p>
         </Card>

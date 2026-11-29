@@ -25,3 +25,6 @@ dist-ssr
 .vercel
 .env*
 !.env.example
+
+# Grabación cruda del video demo (se regenera con pitch/demo/record.mjs)
+pitch/demo/out/

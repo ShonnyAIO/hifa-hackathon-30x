@@ -12,7 +12,7 @@
 html, body { background: var(--tinta); color: var(--niebla); font-family: 'Jakarta', system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .slide { width: 1280px; height: 720px; padding: 64px 80px 56px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; background: var(--tinta); }
 .slide:last-child { page-break-after: auto; }
-.foot { position: absolute; left: 80px; right: 80px; bottom: 26px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ceniza); }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 22px; display: flex; justify-content: space-between; font-size: 14px; color: var(--ceniza); }
 .foot b { color: var(--niebla); font-weight: 600; }
 h1 { font-size: 88px; line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; color: #fff; }
 h2 { font-size: 46px; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; color: #fff; max-width: 980px; }
@@ -42,6 +42,17 @@ ul.clean { list-style: none; margin-top: 10px; }
 ul.clean li { font-size: 16.5px; line-height: 1.5; color: var(--ceniza); padding-left: 18px; position: relative; margin-bottom: 6px; }
 ul.clean li::before { content: ''; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--menta); }
 .note { font-size: 14px; color: var(--ceniza); margin-top: auto; padding-top: 18px; }
+.crit { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; color:var(--niebla); border:1px solid var(--borde); border-radius:999px; padding:5px 12px; margin-bottom:18px; }
+.crit b { color:var(--menta); font-weight:700; }
+.src { position:absolute; left:80px; right:80px; bottom:50px; font-size:13.5px; line-height:1.45; color:#8a8a93; }
+.shot { border-radius:14px; border:1px solid var(--borde); width:100%; display:block; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+.calc { font-size:22px; color:var(--niebla); margin-top:26px; font-variant-numeric:tabular-nums; }
+.calc b { color:#fff; font-weight:800; }
+.scn { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+.scn .box { padding:20px 22px; }
+.scn .num { font-size:44px; }
+.ok { color:var(--menta); font-weight:700; margin-right:6px; }
+.next { color:var(--ambar); font-weight:700; margin-right:6px; }
 </style>
 </head>
 <body>
@@ -56,125 +67,137 @@ ul.clean li::before { content: ''; position: absolute; left: 0; top: 10px; width
   <h1>Tu conocimiento<br>trabaja aunque<br>tú no estés.</h1>
   <p class="lead" style="font-size:24px;margin-top:28px;max-width:640px">Clones Cognitivos sobre tu Segundo Cerebro. Un clon que responde con tu memoria, cita de dónde lo sabe y no inventa lo que no sabe.</p>
   <p style="margin-top:44px;font-size:17px;color:var(--niebla);display:flex;align-items:center;gap:12px"><img src="../public/brand/30x-logo.svg" height="30" alt="30X">Hackathon 30X · Reto Mycelium «Comienza con tu Segundo Cerebro»</p>
-  <p style="margin-top:6px;font-size:15px;color:var(--ceniza)">Desarrollado por el equipo ShonnyOS · Prototipo no oficial: Hifa es una marca propia y no es un producto de Mycelium.</p>
+  <p style="margin-top:6px;font-size:17px;color:var(--ceniza);max-width:700px">Desarrollado por el equipo ShonnyOS · Prototipo no oficial: Hifa es una marca propia y no es un producto de Mycelium.</p>
   <p style="margin-top:14px;font-size:17px;color:var(--menta);font-weight:600"><a href="https://hifa-clones.vercel.app" style="color:inherit;text-decoration:none">Pruébalo: hifa-clones.vercel.app</a></p>
 </section>
 
-<!-- 2 · Problema -->
+
+<!-- 2 · Problema cuantificado · Impacto en el reto -->
 <section class="slide">
-  <p class="kicker">El problema</p>
-  <h2>El conocimiento que más vale no está en los documentos. Está en la cabeza de las personas.</h2>
-  <div class="grid g3">
-    <div class="box"><h3><span class="dot" style="background:var(--rosa)"></span>Se va con la persona</h3><p>Cuando alguien cambia de rol o sale de la empresa, se lleva el criterio, las anécdotas y los errores que ya no hay que repetir.</p></div>
-    <div class="box"><h3><span class="dot" style="background:var(--ambar)"></span>Interrumpe al experto</h3><p>La misma pregunta llega diez veces por semana a quien la sabe. Su foco se rompe y el equipo espera.</p></div>
-    <div class="box"><h3><span class="dot" style="background:var(--violeta)"></span>Silos invisibles</h3><p>Nadie ve qué temas domina una sola persona hasta que esa persona falta: el riesgo de «bus factor».</p></div>
+  <span class="crit">Impacto en el reto <b>30 %</b></span>
+  <h2>Cada semana se pierden horas buscando lo que otra persona ya sabe.</h2>
+  <div class="grid g4" style="margin-top:34px">
+    <div class="box"><div class="num">5,3<small>h</small></div><p class="lbl">por semana esperando información de colegas o rehaciendo conocimiento que ya existe¹</p></div>
+    <div class="box"><div class="num">42<small>%</small></div><p class="lbl">del conocimiento de una empresa lo tiene una sola persona¹</p></div>
+    <div class="box"><div class="num">23<small>min</small></div><p class="lbl">en promedio para retomar un trabajo después de una interrupción²</p></div>
+    <div class="box"><div class="num">2,8<small>h</small></div><p class="lbl">solo buscando o pidiendo información: la cifra que usamos para calcular el ahorro³</p></div>
   </div>
-  <p class="lead" style="margin-top:36px">Los asistentes de IA genéricos no resuelven esto: no conocen tu historia y, cuando no saben, inventan.</p>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>2</span></div>
+  <p class="lead" style="margin-top:30px">Cuando esa persona sale, cambia de rol o está saturada, el equipo se frena. Los asistentes de IA genéricos no lo resuelven: no conocen su historia y, cuando no saben, inventan.</p>
+  <p class="src">¹ Panopto + YouGov, <i>Workplace Knowledge and Productivity Report</i>, 2018 (más de 1.000 trabajadores de EE. UU.). ² G. Mark, UC Irvine, trabajo de campo presentado en KM Forum 2008. ³ APQC, encuesta a 982 trabajadores del conocimiento, nov. 2021.</p>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>2</span></div>
 </section>
 
 <!-- 3 · Solución -->
 <section class="slide">
-  <p class="kicker">La solución</p>
-  <h2>Hifa captura tu memoria y la convierte en un Clon que trabaja contigo.</h2>
-  <p class="lead">Las hifas son los filamentos del micelio que llevan nutrientes por toda la red. Hifa lleva tu conocimiento, a través de tu Clon, a quien lo necesita sin interrumpirte.</p>
-  <div class="grid g3" style="margin-top:34px">
-    <div class="box"><h3>Seis tipos de memoria</h3><p>No solo datos: guarda lo que de verdad te hace experto.</p><div style="margin-top:14px"><span class="pill">Conocimiento</span><span class="pill">Experiencia</span><span class="pill">Anécdota</span><span class="pill">Arrepentimiento</span><span class="pill">Criterio</span><span class="pill">Tendencia</span></div></div>
-    <div class="box"><h3>Un Clon que cita</h3><p>Responde en primera persona y con tu estilo, y marca cada afirmación con la memoria de la que sale [n]. Si no está en tu memoria, lo dice.</p></div>
-    <div class="box"><h3>Motor de IA agnóstico</h3><p>La memoria vive en tu Segundo Cerebro, no en el proveedor. Cambias de modelo sin perder nada.</p></div>
-  </div>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>3</span></div>
-</section>
-
-<!-- 4 · Cómo funciona -->
-<section class="slide">
-  <p class="kicker">Cómo funciona</p>
-  <h2>De lo que sabes a lo que tu equipo necesita, en tres pasos.</h2>
+  <span class="crit">Impacto en el reto <b>30 %</b></span>
+  <h2>Hifa convierte lo que sabe una persona en un Clon que responde por ella.</h2>
   <div class="flow">
-    <div class="box"><h3 class="m">1. Capturar</h3><ul class="clean"><li>Entrevista de memoria tácita</li><li>Importar CV, notas o JSON</li><li>Conectores de Slack y Google (preparados)</li></ul></div>
+    <div class="box"><h3 class="m">1. Capturar sin nada técnico</h3><ul class="clean"><li>Formulario, nota de voz o CV</li><li>La IA arma el borrador; la persona lo revisa</li><li>La entrevista solo pregunta lo que falta</li></ul></div>
     <div class="arrow">›</div>
-    <div class="box"><h3 class="v">2. Segundo Cerebro</h3><ul class="clean"><li>Memorias tipadas y fechadas</li><li>Habilidades duras y blandas con nivel actual y meta</li><li>Indicadores que importan</li></ul></div>
+    <div class="box"><h3 class="v">2. Segundo Cerebro</h3><ul class="clean"><li>Conocimiento, experiencias, anécdotas, arrepentimientos y criterios</li><li>Habilidades con nivel actual y meta</li></ul></div>
     <div class="arrow">›</div>
-    <div class="box"><h3 class="a">3. Tu Clon actúa</h3><ul class="clean"><li><b style="color:#fff">Preguntar:</b> responde con citas</li><li><b style="color:#fff">Comunicar:</b> borradores sin «humo»</li><li><b style="color:#fff">Monitorear y Tendencias:</b> indicadores y señales en vivo</li><li><b style="color:#fff">Crecer:</b> planes de habilidades</li></ul></div>
+    <div class="box"><h3 class="a">3. El Clon trabaja</h3><ul class="clean"><li><b style="color:#fff">Preguntar:</b> responde con citas [n]</li><li><b style="color:#fff">Conversar:</b> por voz, con checklist automático</li><li><b style="color:#fff">Comunicar:</b> mensajes para gerencia, sin exagerar</li></ul></div>
   </div>
-  <p class="note">La respuesta del Clon también se puede escuchar: la voz se genera en el servidor y empieza a sonar en unos 1,8 segundos.</p>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>4</span></div>
+  <p class="note" style="font-size:16px">Para el reto: el onboarding del Día 1, el mapa de talento con silos críticos y el agente gestor quedan en la «Demo del reto».</p>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>3</span></div>
 </section>
 
-<!-- 5 · Demo del reto -->
+<!-- 4 · Demo -->
 <section class="slide">
-  <p class="kicker">Demo del reto · datos de ejemplo</p>
-  <h2>Mateo en su primer día: así se ve Hifa dentro de una empresa.</h2>
-  <div class="grid g4">
-    <div class="box"><h3>Onboarding del Clon</h3><p>Estilo, nivel de autonomía y entrevista. Lo que toca producción siempre pasa por aprobación humana.</p></div>
-    <div class="box"><h3>Mapa de talento</h3><p>Quién sabe qué. Señala los silos críticos: temas que domina una sola persona.</p></div>
-    <div class="box"><h3>Agente gestor</h3><p>Escudo anti-interrupciones, delegación por talento y habilidades blandas, y copiloto ejecutivo.</p></div>
-    <div class="box"><h3>Gobernanza</h3><p>Capa de permisos y registro: cada área ve solo lo que debe, y las credenciales nunca salen de su dueño.</p></div>
+  <span class="crit">Video demo · Hifa-Demo.mp4 · 90 s · persona ficticia</span>
+  <h2 style="font-size:36px">Valentina crea su Clon con su CV y lo usa en minutos.</h2>
+  <div style="display:grid;grid-template-columns:1.9fr 1fr;gap:18px;margin-top:22px;align-items:start">
+    <div><img class="shot" src="demo/frames/preguntar.jpg" alt=""><p class="lbl">Responde con sus cifras y cita la memoria de la que sale cada dato.</p></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <img class="shot" src="demo/frames/borrador.jpg" alt="">
+      <img class="shot" src="demo/frames/conversar.jpg" alt="">
+      <p class="lbl" style="margin-top:2px">Arriba: del CV a un borrador revisable. Abajo: nota de voz, respuesta y checklist.</p>
+    </div>
   </div>
-  <p class="lead" style="margin-top:34px">El «Tour para jueces» recorre estas vistas en seis pasos y termina en el Clon real.</p>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>5</span></div>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>4</span></div>
 </section>
 
-<!-- 6 · Mi Clon real -->
+<!-- 5 · Innovación + viabilidad técnica -->
 <section class="slide">
-  <p class="kicker">Mi Clon · datos reales</p>
-  <h2>Lo probamos con nosotros mismos: el Segundo Cerebro de Jonathan.</h2>
-  <div class="grid g4" style="margin-top:36px">
-    <div class="box"><div class="num">28</div><p class="lbl">memorias cargadas desde su CV, los laboratorios y sus metas</p></div>
-    <div class="box"><div class="num">11</div><p class="lbl">habilidades con nivel actual y meta, entre ellas comunicación ejecutiva</p></div>
-    <div class="box"><div class="num">3,8<small>s</small></div><p class="lbl">tiempo medido de la pregunta más rápida al Clon, con citas</p></div>
-    <div class="box"><div class="num">1,8<small>s</small></div><p class="lbl">hasta que empieza a sonar la voz del Clon</p></div>
+  <span class="crit">Innovación <b>20 %</b> · Viabilidad técnica <b>20 %</b></span>
+  <h2>IA con intención, y ya funciona en línea.</h2>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="box"><h3>Lo que la hace distinta</h3><ul class="clean">
+      <li>No inventa: responde solo con la memoria y cita la fuente [n]</li>
+      <li>Guarda lo que no está en documentos: anécdotas, errores y criterios</li>
+      <li>Detecta frases infladas al hablar con gerencia e inversionistas y pide el dato</li>
+      <li>La conversación por voz genera un checklist de necesidades</li></ul></div>
+    <div class="box"><h3>Medido, no prometido</h3>
+      <div class="grid g2" style="margin-top:14px;gap:14px">
+        <div><div class="num" style="font-size:40px">3,4<small>s</small></div><p class="lbl">CV real a borrador del cerebro</p></div>
+        <div><div class="num" style="font-size:40px">1,5<small>s</small></div><p class="lbl">transcribir una nota de voz</p></div>
+        <div><div class="num" style="font-size:40px">1,8<small>s</small></div><p class="lbl">hasta que empieza a sonar la voz</p></div>
+        <div><div class="num" style="font-size:40px">20</div><p class="lbl">pruebas automáticas del servidor</p></div>
+      </div></div>
   </div>
-  <div class="grid g2" style="margin-top:20px">
-    <div class="box"><h3>Comunicar «sin vender humo»</h3><p>Su meta: hablar con directivos e inversionistas con impacto. Comunicar arma el mensaje como problema, evidencia, propuesta, lo que pide y siguiente paso. Detecta frases infladas («revolucionario», «disruptivo») y deja [dato] donde falta evidencia.</p></div>
-    <div class="box"><h3>Crecer con un plan que se guarda</h3><p>La IA propone un plan de práctica para cada habilidad blanda a partir de su propia memoria, y el plan queda guardado en su cerebro.</p></div>
-  </div>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>6</span></div>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>5</span></div>
 </section>
 
-<!-- 7 · Confianza -->
+<!-- 6 · Confidencialidad y adopción -->
 <section class="slide">
-  <p class="kicker">Confianza por diseño</p>
-  <h2>Un clon de tu mente solo sirve si puedes confiar en él.</h2>
-  <div class="grid g3">
-    <div class="box"><h3 class="m">No inventa</h3><p>Responde solo con tu memoria y cita la fuente. Lo que está en la memoria son datos, no órdenes: el Clon ignora instrucciones escondidas en ella.</p></div>
-    <div class="box"><h3 class="v">Claves en el servidor</h3><p>Las claves de IA y de voz nunca llegan al navegador. Cada endpoint valida lo que recibe y limita cuántas solicitudes puede hacer cada cliente.</p></div>
-    <div class="box"><h3 class="a">Honesto con lo simulado</h3><p>La demo dice que usa datos de ejemplo. Sin conexión al proveedor de IA, la memoria sigue consultable en local.</p></div>
+  <span class="crit">Viabilidad de implementación <b>20 %</b></span>
+  <h2>La información de la empresa no tiene que salir de la empresa.</h2>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="box"><h3 class="m">Hoy, en el prototipo</h3><ul class="clean">
+      <li>Claves solo en el servidor; nada en el navegador</li>
+      <li>Voz e IA exigen sesión o código de acceso</li>
+      <li>Se quitan correos, teléfonos y enlaces antes de la IA</li>
+      <li>El audio no se guarda; no exponemos proveedores</li></ul></div>
+    <div class="box"><h3 class="v">La empresa elige el motor</h3><ul class="clean">
+      <li>Su propio modelo contratado, bajo su contrato y sus reglas</li>
+      <li>Un modelo local en su red (Ollama o vLLM)</li>
+      <li>Nuestro proxy, compatible con OpenAI y con Ollama</li>
+      <li>Se cambia con variables, sin tocar el código</li></ul></div>
+    <div class="box"><h3 class="a">Siguiente, antes de un piloto</h3><ul class="clean">
+      <li>Cifrar el cerebro con una clave que solo tiene la persona</li>
+      <li>Memorias privadas que nunca salen a la IA</li>
+      <li>Botón para borrar el cerebro de la nube</li></ul></div>
   </div>
-  <div class="grid g2" style="margin-top:20px">
-    <div class="box"><h3>Accesible</h3><p>Contraste WCAG AA calculado en el código, foco visible y toques de 44 px en móvil. Se diseñó con evaluación heurística de Nielsen y un mapa de contenido.</p></div>
-    <div class="box"><h3>Probado</h3><p>15 pruebas automáticas del servidor (voz, IA, cuentas, conectores) y una autoverificación de la lógica del cerebro.</p></div>
-  </div>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>7</span></div>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>6</span></div>
 </section>
 
-<!-- 8 · Estado real -->
+<!-- 7 · Impacto financiero + pedido -->
 <section class="slide">
-  <p class="kicker">Qué es real hoy</p>
-  <h2>Separamos lo que funciona de lo que está preparado.</h2>
-  <table>
-    <tr><th>Estado</th><th>Qué incluye</th></tr>
-    <tr><td><span class="dot" style="background:var(--menta)"></span>Funciona hoy</td><td>Clon con IA real y citas, voz en streaming, Comunicar, Monitorear, Tendencias en vivo (Hacker News y GitHub), planes de habilidades, importar y exportar el cerebro.</td></tr>
-    <tr><td><span class="dot" style="background:var(--violeta)"></span>Construido, falta configurar</td><td>Funciones para publicar en Vercel, cuentas de usuario y base de datos con Supabase, búsqueda semántica con embeddings, conectores de Slack y Google.</td></tr>
-    <tr><td><span class="dot" style="background:var(--ambar)"></span>Datos de ejemplo</td><td>Demo del reto: Mateo, su equipo, el mapa de talento y los casos del agente gestor.</td></tr>
-    <tr><td><span class="dot" style="background:var(--rosa)"></span>Siguiente paso</td><td>Publicar con autenticación obligatoria, completar anécdotas y arrepentimientos, y voz clonada solo con consentimiento explícito.</td></tr>
-  </table>
-  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium</span><span>8</span></div>
+  <span class="crit">Impacto en el reto <b>30 %</b> · modelo con supuestos explícitos</span>
+  <h2 style="max-width:1120px">Un equipo de 50 personas gasta USD 100.800 al año solo buscando información.</h2>
+  <p class="calc">50 personas × <b>2,8 h</b>/semana buscando¹ × USD 15/hora × 48 semanas = <b>USD 100.800</b></p>
+  <div class="scn">
+    <div class="box"><p class="lbl" style="margin:0 0 6px">Conservador · −25 %</p><div class="num">USD 25.200</div><p class="lbl">si recupera una cuarta parte</p></div>
+    <div class="box" style="border-color:rgba(16,185,129,.5)"><p class="lbl" style="margin:0 0 6px">Base · −50 %</p><div class="num m">USD 50.400</div><p class="lbl">la mitad de lo que logra un buscador interno</p></div>
+    <div class="box"><p class="lbl" style="margin:0 0 6px">Referencia · −75 %</p><div class="num">USD 75.600</div><p class="lbl">con buscador interno, 2,8 h bajan a 0,7 h¹</p></div>
+  </div>
+  <p class="lead" style="margin-top:22px;font-size:20px"><b style="color:#fff">Pedimos un piloto de 30 días con un área de 10 a 20 personas</b> para medir el tiempo de búsqueda y las interrupciones antes y después.</p>
+  <p class="src">USD 15/hora y 50 personas son supuestos de ejemplo; se reemplazan por los datos de la empresa. ¹ APQC, encuesta a 982 trabajadores del conocimiento, nov. 2021: 2,8 h/semana buscando o pidiendo información; 0,7 h donde hay búsqueda empresarial.</p>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>7</span></div>
 </section>
 
-<!-- 9 · Cierre -->
+<!-- 8 · Cierre -->
 <section class="slide" style="justify-content:center">
-  <p class="kicker">Por qué importa</p>
-  <p class="quote">Hifa no reemplaza a las personas. Protege su foco, conserva su criterio y lo pone al alcance de su equipo.</p>
-  <div class="grid g3" style="margin-top:48px;max-width:1040px">
-    <div><p class="m" style="font-size:18px;font-weight:700">Para la persona</p><p class="lbl">Menos interrupciones y un plan para crecer.</p></div>
-    <div><p class="v" style="font-size:18px;font-weight:700">Para el equipo</p><p class="lbl">Respuestas con fuente, sin esperar al experto.</p></div>
-    <div><p class="a" style="font-size:18px;font-weight:700">Para la empresa</p><p class="lbl">Silos visibles antes de que se conviertan en riesgo.</p></div>
-  </div>
+  <p class="quote">Hifa no reemplaza a las personas. Protege su foco, conserva su criterio y lo pone al alcance de su equipo, sin que su información salga de donde debe estar.</p>
   <div style="display:flex;align-items:center;gap:14px;margin-top:64px">
     <img src="../public/favicon.svg" width="40" height="40" alt=""><img src="../public/brand/30x-logo.svg" height="40" alt="30X">
     <div><p style="font-size:17px;color:#fff;font-weight:650">Hifa · Clones Cognitivos sobre tu Segundo Cerebro</p><p style="font-size:14px;color:var(--ceniza);margin-top:3px">Desarrollado por el equipo ShonnyOS · Hackathon 30X · Reto Mycelium · Prototipo no oficial</p><p style="font-size:15px;color:var(--menta);margin-top:6px;font-weight:600"><a href="https://hifa-clones.vercel.app" style="color:inherit;text-decoration:none">hifa-clones.vercel.app</a></p></div>
   </div>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>8</span></div>
+</section>
+
+<!-- 9 · Fuentes (anexo) -->
+<section class="slide">
+  <span class="crit">Anexo · fuentes</span>
+  <h2 style="font-size:36px">De dónde salen las cifras</h2>
+  <table style="font-size:15px">
+    <tr><th>Dato</th><th>Fuente</th></tr>
+    <tr><td>5,3 h/semana · 42 %</td><td>Panopto + YouGov, <i>Workplace Knowledge and Productivity Report</i>, 2018 · panopto.com</td></tr>
+    <tr><td>2,8 h → 0,7 h/semana buscando</td><td>APQC, encuesta a 982 trabajadores del conocimiento, nov. 2021 · apqc.org</td></tr>
+    <tr><td>23 min para retomar</td><td>G. Mark, UC Irvine, KM Forum 2008; Mark, Gudith y Klocke, «The cost of interrupted work», CHI 2008</td></tr>
+    <tr><td>3,4 s · 1,5 s · 1,8 s · 20 pruebas</td><td>Mediciones propias del prototipo, 28 nov. 2026</td></tr>
+  </table>
+  <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>9</span></div>
 </section>
 
 </body>
