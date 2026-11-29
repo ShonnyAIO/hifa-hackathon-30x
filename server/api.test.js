@@ -155,6 +155,24 @@ test('createBrainStoreHandler: PUT valida cerebro y GET recupera desde Supabase'
   assert.equal(JSON.parse(get.body).brain.profile.name, 'Ana')
 })
 
+test('createBrainStoreHandler: DELETE borra solo el cerebro del usuario autenticado', async () => {
+  let call = null
+  const handler = createBrainStoreHandler({
+    getConfig: () => ({ supabaseUrl: 'https://demo.supabase.co', serviceKey: 'srv' }),
+    auth: async () => ({ ok: true, userId: 'u-1' }),
+    fetchImpl: async (url, opts = {}) => { call = { url, method: opts.method }; return new Response(null, { status: 204 }) },
+  })
+  const r = mockRes()
+  await handler(mockReq('DELETE'), r)
+  assert.equal(r.statusCode, 200)
+  assert.deepEqual(call, { url: 'https://demo.supabase.co/rest/v1/brains?user_id=eq.u-1', method: 'DELETE' })
+
+  const denied = createBrainStoreHandler({ getConfig: () => ({ supabaseUrl: 'x', serviceKey: 'y' }), auth: async () => ({ ok: false, status: 401, code: 'unauthorized', message: 'no' }), fetchImpl: async () => assert.fail('no debe borrar') })
+  const r2 = mockRes()
+  await denied(mockReq('DELETE'), r2)
+  assert.equal(r2.statusCode, 401)
+})
+
 test('createConnectorsHandler: estado y sincronización de Slack con mock', async () => {
   const handler = createConnectorsHandler({
     getConfig: () => ({ slackToken: 'xoxb-test', googleToken: '' }),

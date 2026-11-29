@@ -21,7 +21,7 @@ Guía de traspaso para el equipo. Hifa es el prototipo del **equipo ShonnyOS** p
    ```bash
    npm run dev
    ```
-5. En la app, ve a **Mi Clon** y pulsa "Cargar mi cerebro (CV + Laboratorio)" para tener datos con los que probar.
+5. En la app, pulsa "Explorar un Clon de ejemplo" (Valentina Ríos, persona ficticia) para tener datos con los que probar. Los cerebros reales van en `privado/`, que git ignora.
 
 ## Prompt para pegar en una sesión nueva
 

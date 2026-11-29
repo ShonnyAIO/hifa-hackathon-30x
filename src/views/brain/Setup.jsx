@@ -3,7 +3,7 @@ import { ArrowRight, ArrowLeft, Plus, X, Upload, Sparkles, Check, FolderOpen, Ke
 import { INTERVIEW, MEMORY_TYPES, EMPTY, uid, validateBrain, missingQuestions, stripContact } from '../../brain'
 import { readCv, draftBrain } from '../../cv'
 import laboratorio from '../../seeds/laboratorio.json'
-import shonny from '../../seeds/shonny.json'
+import ejemplo from '../../seeds/ejemplo.json'
 import { Card, Badge, Button, Field, MicButton, inputCls } from '../../ui'
 
 const HARD = ['Python', 'SQL', 'Cloud / AWS', 'ERP / Odoo', 'Análisis de datos', 'IA aplicada']
@@ -103,7 +103,7 @@ export default function Setup({ onDone, onImport, cloud = false }) {
             <Upload className="size-4" />Ya tengo un archivo de cerebro (.json)
             <input type="file" accept="application/json,.json" className="sr-only" onChange={onImport} />
           </label>
-          <button onClick={() => onDone(validateBrain(shonny))} className="inline-flex min-h-11 items-center gap-2 text-zinc-400 hover:text-zinc-200"><Sparkles className="size-4" />Ver un ejemplo</button>
+          <button onClick={() => onDone(validateBrain(ejemplo))} className="inline-flex min-h-11 items-center gap-2 text-zinc-400 hover:text-zinc-200"><Sparkles className="size-4" />Ver un ejemplo</button>
           <button onClick={() => onDone(validateBrain(laboratorio))} className="inline-flex min-h-11 items-center gap-2 text-zinc-400 hover:text-zinc-200"><FolderOpen className="size-4" />Ejemplo académico</button>
         </div>
       </div>

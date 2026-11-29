@@ -113,7 +113,20 @@ export function useAccount(brain, setBrain) {
     setSyncError('')
   }
 
-  return { session, configured, syncState, syncError, saveSession, pullOrPush, logout }
+  // Borra el cerebro de la nube y de este navegador, y cierra la sesión.
+  const deleteCloud = async () => {
+    if (!confirm('Vas a borrar tu cerebro de la nube y de este navegador, y se cerrará tu sesión. No se puede deshacer: exporta antes si quieres conservarlo.')) return
+    setSyncState('saving')
+    setSyncError('')
+    const r = await authedFetch('/api/brain', { method: 'DELETE' }).catch(() => null)
+    if (!r?.ok) {
+      setSyncState('error')
+      return setSyncError('No se pudo borrar el cerebro de la nube. Intenta de nuevo.')
+    }
+    logout()
+  }
+
+  return { session, configured, syncState, syncError, saveSession, pullOrPush, logout, deleteCloud }
 }
 
 // Formulario de cuenta: lo usan el modal de la barra lateral y la pantalla de bienvenida.

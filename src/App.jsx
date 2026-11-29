@@ -80,7 +80,7 @@ function HackathonCard({ compact }) {
   )
 }
 
-function DataMenu({ b }) {
+function DataMenu({ b, account }) {
   if (!b.brain.profile) return null
   return (
     <details className="group rounded-lg border border-zinc-800 text-sm">
@@ -88,7 +88,9 @@ function DataMenu({ b }) {
       <div className="space-y-0.5 border-t border-zinc-800 p-1.5">
         <button onClick={b.exportFile} className="flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-zinc-300 hover:bg-zinc-800"><Download className="size-4" />Exportar mi cerebro</button>
         <label className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-zinc-300 hover:bg-zinc-800"><Upload className="size-4" />Importar un cerebro<input type="file" accept="application/json,.json" className="sr-only" onChange={b.importFile} /></label>
-        <button onClick={b.reset} className="flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-rose-300 hover:bg-rose-500/10"><Trash2 className="size-4" />Borrar mi cerebro</button>
+        {account.session
+          ? <button onClick={account.deleteCloud} className="flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left text-rose-300 hover:bg-rose-500/10"><Trash2 className="size-4 shrink-0" />Borrar mi cerebro de la nube</button>
+          : <button onClick={b.reset} className="flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-rose-300 hover:bg-rose-500/10"><Trash2 className="size-4" />Borrar mi cerebro</button>}
       </div>
     </details>
   )
@@ -171,7 +173,7 @@ export default function App() {
       <div className="space-y-2 border-t border-zinc-800/80 pt-4">
         <AccountPanel account={account} />
         <AISettings up />
-        <DataMenu b={b} />
+        <DataMenu b={b} account={account} />
       </div>
     </>
   )

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Valentina Ríos",
+    "role": "Coordinadora de Operaciones",
+    "area": "Logística",
+    "style": "ejecutivo",
+    "interests": ["logística", "planificación de rutas", "inventarios", "Power BI"]
+  },
+  "memories": [
+    { "id": "ej-01", "type": "experiencia", "text": "Reduje el tiempo de despacho de 48 a 24 horas reorganizando las rutas con un tablero en Power BI.", "source": "CV (persona ficticia)", "tags": ["rutas", "despacho", "impacto"], "date": "2025-03-01T00:00:00.000Z" },
+    { "id": "ej-02", "type": "experiencia", "text": "Implementé conteos cíclicos que bajaron las diferencias de inventario del 6 % al 1,5 %.", "source": "CV (persona ficticia)", "tags": ["inventario", "impacto"], "date": "2024-09-01T00:00:00.000Z" },
+    { "id": "ej-03", "type": "experiencia", "text": "Lideré un equipo de 12 personas en el almacén central de Distribuidora Nova.", "source": "CV (persona ficticia)", "tags": ["liderazgo", "almacén"], "date": "2023-01-01T00:00:00.000Z" },
+    { "id": "ej-04", "type": "conocimiento", "text": "Automaticé el reporte semanal de entregas con Excel y SQL cuando era analista de logística.", "source": "CV (persona ficticia)", "tags": ["sql", "reportes"], "date": "2018-05-01T00:00:00.000Z" },
+    { "id": "ej-05", "type": "conocimiento", "text": "Sé configurar el módulo de inventario de Odoo para conteos cíclicos por zona del almacén.", "source": "Entrevista (persona ficticia)", "tags": ["odoo", "inventario"], "date": "2025-05-01T00:00:00.000Z" },
+    { "id": "ej-06", "type": "anecdota", "text": "En diciembre de 2023 se cayó el sistema de despachos en plena temporada alta; armamos las rutas a mano con una hoja de cálculo y no perdimos ninguna entrega.", "source": "Entrevista (persona ficticia)", "tags": ["incidente", "temporada alta"], "date": "2023-12-15T00:00:00.000Z" },
+    { "id": "ej-07", "type": "arrepentimiento", "text": "No volvería a lanzar un cambio de rutas sin probarlo antes con un solo camión: en 2022 perdimos una semana de entregas por hacerlo de golpe.", "source": "Entrevista (persona ficticia)", "tags": ["cambio", "piloto"], "date": "2022-06-01T00:00:00.000Z" },
+    { "id": "ej-08", "type": "criterio", "text": "Que me interrumpan solo si un camión no puede salir o si un cliente grande no recibe su pedido. Lo demás se consulta primero en el tablero de despachos.", "source": "Entrevista (persona ficticia)", "tags": ["interrupciones"], "date": "2025-05-01T00:00:00.000Z" }
+  ],
+  "skills": [
+    { "id": "ejs-1", "name": "Planificación de rutas", "kind": "dura", "level": 5, "target": 5 },
+    { "id": "ejs-2", "name": "Power BI", "kind": "dura", "level": 4, "target": 5 },
+    { "id": "ejs-3", "name": "SQL", "kind": "dura", "level": 3, "target": 4 },
+    { "id": "ejs-4", "name": "Odoo (inventario)", "kind": "dura", "level": 4, "target": 5 },
+    { "id": "ejs-5", "name": "Liderazgo de equipos", "kind": "blanda", "level": 4, "target": 5 },
+    { "id": "ejs-6", "name": "Comunicación con gerencia", "kind": "blanda", "level": 2, "target": 4 },
+    { "id": "ejs-7", "name": "Negociación con proveedores", "kind": "blanda", "level": 3, "target": 4 }
+  ],
+  "indicators": [
+    { "id": "eji-1", "name": "Tiempo de despacho", "unit": "h", "threshold": 24, "direction": "max", "history": [ { "t": "2025-01-01", "v": 48 }, { "t": "2025-03-01", "v": 30 }, { "t": "2025-05-01", "v": 24 } ] },
+    { "id": "eji-2", "name": "Diferencias de inventario", "unit": "%", "threshold": 2, "direction": "max", "history": [ { "t": "2024-06-01", "v": 6 }, { "t": "2024-09-01", "v": 3 }, { "t": "2024-12-01", "v": 1.5 } ] }
+  ],
+  "practice": [],
+  "needs": [
+    { "id": "ejn-1", "text": "Preparar el informe del cambio de rutas para gerencia con cifras de antes y después", "area": "Comunicación", "priority": "alta", "done": false, "date": "2025-05-02T00:00:00.000Z", "source": "Conversación" },
+    { "id": "ejn-2", "text": "Documentar cómo armar rutas a mano si se cae el sistema", "area": "Operaciones", "priority": "media", "done": false, "date": "2025-05-02T00:00:00.000Z", "source": "Conversación" }
+  ]
+}

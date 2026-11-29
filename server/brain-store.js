@@ -31,8 +31,8 @@ function readJson(req) {
 
 export function createBrainStoreHandler({ getConfig, auth, fetchImpl = fetch }) {
   return async (req, res) => {
-    if (req.method !== 'GET' && req.method !== 'PUT') {
-      return sendJson(res, 405, { error: { code: 'method_not_allowed', message: 'Usa GET o PUT.' } }, { Allow: 'GET, PUT' })
+    if (!['GET', 'PUT', 'DELETE'].includes(req.method)) {
+      return sendJson(res, 405, { error: { code: 'method_not_allowed', message: 'Usa GET, PUT o DELETE.' } }, { Allow: 'GET, PUT, DELETE' })
     }
 
     const identity = await auth(req)
@@ -48,6 +48,17 @@ export function createBrainStoreHandler({ getConfig, auth, fetchImpl = fetch }) 
       apikey: cfg.serviceKey,
       Authorization: `Bearer ${cfg.serviceKey}`,
       'Content-Type': 'application/json',
+    }
+
+    // Derecho a borrar: elimina el cerebro de la cuenta autenticada (y solo el suyo).
+    if (req.method === 'DELETE') {
+      try {
+        const r = await fetchImpl(`${base}?user_id=eq.${encodeURIComponent(identity.userId)}`, { method: 'DELETE', headers, signal: AbortSignal.timeout(10_000) })
+        if (!r.ok) return sendJson(res, 502, { error: { code: 'db_error', message: `No se pudo borrar el cerebro (${r.status}).` } })
+        return sendJson(res, 200, { ok: true, deleted: true })
+      } catch {
+        return sendJson(res, 502, { error: { code: 'db_connection_error', message: 'No se pudo borrar el cerebro de la base de datos.' } })
+      }
     }
 
     if (req.method === 'GET') {

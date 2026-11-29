@@ -28,3 +28,6 @@ dist-ssr
 
 # Grabación cruda del video demo (se regenera con pitch/demo/record.mjs)
 pitch/demo/out/
+
+# Datos reales de personas: nunca al repositorio
+privado/

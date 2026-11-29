@@ -36,7 +36,7 @@ Para trabajar en la UI, levántala y mírala en el navegador (escritorio 1440 px
 | `src/brand.js` · `src/Logo.jsx` | Marca: nombre, paleta, contraste WCAG calculado, escala tipográfica, isotipo |
 | `src/views/brain/*` | Mi Clon: Home, Ask, Talk (Conversar por voz + checklist de necesidades en `brain.needs`), Memory, Communication, Monitoring, Trends, Skills, Setup, `ai.jsx` (useAI, AIResult, AISettings) |
 | `src/views/*.jsx` | Demo del reto: Onboarding, TalentMap, Agent, Governance, BrandGuide |
-| `src/seeds/` | `shonny.json` (CV + Laboratorio + metas) y `laboratorio.json` |
+| `src/seeds/` | `ejemplo.json` (Valentina Ríos, persona ficticia: el «Clon de ejemplo» público) y `laboratorio.json`. Los cerebros reales van en `privado/` (ignorado por git), nunca en el repositorio |
 
 ## Integraciones
 
