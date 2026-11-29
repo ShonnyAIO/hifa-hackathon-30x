@@ -64,6 +64,7 @@ const draft = parseDraft('Aquí está:\n{"profile":{"name":"Ana","role":"Analist
 assert.equal(draft.profile.name, 'Ana')
 assert.equal(draft.profile.style, 'directo')
 assert.equal(draft.skills[0].level, 3)
+assert.equal(parseDraft('{"skills":[{"name":"enseñar a otros","kind":"blanda"}]}', 'CV').skills[0].name, 'Enseñar a otros')
 assert.deepEqual(draft.memories.map((x) => [x.type, x.source]), [['experiencia', 'CV'], ['conocimiento', 'CV']])
 assert.equal(parseDraft('{"memories":[{"text":"x"}]}', 'Voz').profile, null)
 assert.equal(parseDraft('sin json', 'CV'), null)

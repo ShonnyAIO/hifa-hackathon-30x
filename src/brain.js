@@ -148,7 +148,8 @@ export function parseDraft(text, source) {
   try { raw = JSON.parse(m[0]) } catch { return null }
   if (!raw || typeof raw !== 'object') return null
   const b = validateBrain({ ...raw, profile: raw.profile?.name ? raw.profile : null })
-  return { profile: b.profile, skills: b.skills.slice(0, 15), memories: b.memories.slice(0, 30).map((x) => ({ ...x, source })) }
+  const cap = (t) => t.charAt(0).toLocaleUpperCase('es') + t.slice(1)
+  return { profile: b.profile, skills: b.skills.slice(0, 15).map((s) => ({ ...s, name: cap(s.name) })), memories: b.memories.slice(0, 30).map((x) => ({ ...x, source })) }
 }
 
 // Preguntas de la entrevista cuyo tipo de memoria todavía no aparece en el cerebro.

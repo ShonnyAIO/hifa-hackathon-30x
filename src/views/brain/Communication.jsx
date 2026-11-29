@@ -39,7 +39,7 @@ export default function Communication({ brain }) {
           </ul>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button disabled={!raw.trim() || ai.loading} onClick={writeAI}>{ai.loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}Redactar con IA</Button>
+          <Button variant="neural" disabled={!raw.trim() || ai.loading} onClick={writeAI}>{ai.loading ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}Redactar con IA</Button>
           <Button variant="ghost" disabled={!raw.trim()} onClick={generate}>Solo estructura (sin IA)</Button>
         </div>
         {ai.error && <p className="text-xs text-amber-200">{ai.error} Usa "Solo estructura" mientras tanto.</p>}
