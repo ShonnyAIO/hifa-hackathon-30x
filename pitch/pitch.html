@@ -51,6 +51,7 @@ ul.clean li::before { content: ''; position: absolute; left: 0; top: 10px; width
 .scn { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
 .scn .box { padding:20px 22px; }
 .scn .num { font-size:44px; }
+.refs td { padding:10px 16px 10px 0; } .refs td:first-child { width:230px; } .refs a { color:var(--menta); text-decoration:none; font-size:13px; word-break:break-all; }
 .ok { color:var(--menta); font-weight:700; margin-right:6px; }
 .next { color:var(--ambar); font-weight:700; margin-right:6px; }
 </style>
@@ -190,12 +191,13 @@ ul.clean li::before { content: ''; position: absolute; left: 0; top: 10px; width
 <section class="slide">
   <span class="crit">Anexo · fuentes</span>
   <h2 style="font-size:36px">De dónde salen las cifras</h2>
-  <table style="font-size:15px">
-    <tr><th>Dato</th><th>Fuente</th></tr>
-    <tr><td>5,3 h/semana · 42 %</td><td>Panopto + YouGov, <i>Workplace Knowledge and Productivity Report</i>, 2018 · panopto.com</td></tr>
-    <tr><td>2,8 h → 0,7 h/semana buscando</td><td>APQC, encuesta a 982 trabajadores del conocimiento, nov. 2021 · apqc.org</td></tr>
-    <tr><td>23 min para retomar</td><td>G. Mark, UC Irvine, KM Forum 2008; Mark, Gudith y Klocke, «The cost of interrupted work», CHI 2008</td></tr>
-    <tr><td>3,4 s · 1,5 s · 1,8 s · 20 pruebas</td><td>Mediciones propias del prototipo, 28 nov. 2026</td></tr>
+  <table class="refs" style="font-size:14px;margin-top:22px">
+    <tr><th>Dato</th><th>Fuente y enlace</th></tr>
+    <tr><td>5,3 h/semana · 42 %</td><td>Panopto + YouGov, <i>Workplace Knowledge and Productivity Report</i>, 2018<br><a href="https://panopto.com/?p=2088">panopto.com/?p=2088</a> · <a href="https://www.panopto.com/ebooks/valuing-workplace-knowledge/">panopto.com/ebooks/valuing-workplace-knowledge</a></td></tr>
+    <tr><td>2,8 h/semana buscando</td><td>APQC, encuesta a 982 trabajadores del conocimiento, nov. 2021<br><a href="https://www.apqc.org/about-apqc/news-press-release/apqc-survey-finds-one-quarter-knowledge-workers-time-lost-due">apqc.org/about-apqc/news-press-release/apqc-survey-finds-one-quarter-knowledge-workers-time-lost-due</a></td></tr>
+    <tr><td>0,7 h/semana con búsqueda empresarial</td><td>APQC, blog «KM Makes Knowledge Workers More Productive and Less Stressed Out»<br><a href="https://www.apqc.org/blog/km-makes-knowledge-workers-more-productive-and-less-stressed-out">apqc.org/blog/km-makes-knowledge-workers-more-productive-and-less-stressed-out</a></td></tr>
+    <tr><td>23 min para retomar</td><td>G. Mark, UC Irvine, KM Forum 2008; Mark, Gudith y Klocke, «The cost of interrupted work», CHI 2008<br><a href="https://isr.uci.edu/events/KM-Forum-2008/presentations/Mark-KM-Forum08.pdf">isr.uci.edu/…/Mark-KM-Forum08.pdf</a> · <a href="https://www.ics.uci.edu/~gmark/chi08-mark.pdf">ics.uci.edu/~gmark/chi08-mark.pdf</a></td></tr>
+    <tr><td>3,4 s · 1,5 s · 1,8 s · 20 pruebas</td><td>Mediciones propias del prototipo, 28 nov. 2026 · <a href="https://hifa-clones.vercel.app">hifa-clones.vercel.app</a></td></tr>
   </table>
   <div class="foot"><span><b>Hifa</b> · Hackathon 30X · Reto Mycelium · equipo ShonnyOS</span><span>9</span></div>
 </section>
