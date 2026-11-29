@@ -118,7 +118,8 @@ export default function App() {
     const t = setTimeout(() => {
       const el = document.querySelector(s.target)
       el?.classList.add(...ring)
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      // Solo si el resaltado empieza fuera de la vista (móvil): centrar bloques altos dejaba el título de la página arriba de la pantalla.
+      if (el && el.getBoundingClientRect().top > innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 200)
     return () => { clearTimeout(t); document.querySelector(s.target)?.classList.remove(...ring) }
   }, [tour]) // eslint-disable-line react-hooks/exhaustive-deps
